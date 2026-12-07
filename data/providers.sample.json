@@ -1,0 +1,1106 @@
+[
+  {
+    "id": "den-001",
+    "category": "dental",
+    "name": "Dr. Maya Reyes",
+    "practice": "Bright Harbor Dental",
+    "specialty": "General Dentistry",
+    "address": "7119 Datapoint Dr, San Antonio, TX 78229",
+    "lat": 29.5128,
+    "lng": -98.5771,
+    "distanceMi": 1.7,
+    "driveMin": 6,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "PPO Premier",
+      "inNetwork": true,
+      "verified": "phone"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.8,
+        "count": 312
+      },
+      {
+        "source": "Healthgrades",
+        "score": 4.7,
+        "count": 88
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Gentle hygienists and clear cost explanations",
+        "Same-week hygiene appointments"
+      ],
+      "cons": [
+        "Parking garage can be busy at lunch"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 cleaning",
+        "estimateUsd": 0,
+        "note": "Preventive care covered at 100% after in-network write-off"
+      },
+      {
+        "label": "bitewing X-rays",
+        "estimateUsd": [
+          18,
+          32
+        ],
+        "note": "If due; frequency limits apply"
+      },
+      {
+        "label": "fluoride varnish",
+        "estimateUsd": [
+          12,
+          24
+        ]
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-10T15:30:00-06:00",
+      "source": "online",
+      "slots": [
+        "2026-12-10T15:30:00-06:00",
+        "2026-12-11T10:00:00-06:00",
+        "2026-12-14T09:00:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Thu 8a\u20135p \u00b7 Fri 8a\u20132p",
+    "phone": "(210) 555-0142",
+    "website": "https://example.com/brightharbor",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "flags": [],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "den-002",
+    "category": "dental",
+    "name": "Dr. Elena Voss",
+    "practice": "Datapoint Modern Dental",
+    "specialty": "Cosmetic & General Dentistry",
+    "address": "7502 Louis Pasteur Dr, San Antonio, TX 78229",
+    "lat": 29.5074,
+    "lng": -98.5742,
+    "distanceMi": 2.1,
+    "driveMin": 7,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "PPO Premier",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.6,
+        "count": 184
+      },
+      {
+        "source": "Yelp",
+        "score": 4.4,
+        "count": 61
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Modern office with digital imaging",
+        "Front desk frequently praised for insurance help"
+      ],
+      "cons": [
+        "A few reviews mention upsell pressure"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 cleaning",
+        "estimateUsd": [
+          0,
+          25
+        ],
+        "note": "Depends on plan preventive frequency and X-ray timing"
+      },
+      {
+        "label": "comprehensive exam",
+        "estimateUsd": [
+          0,
+          35
+        ]
+      },
+      {
+        "label": "bitewing X-rays",
+        "estimateUsd": [
+          22,
+          38
+        ]
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-09T13:00:00-06:00",
+      "source": "online",
+      "slots": [
+        "2026-12-09T13:00:00-06:00",
+        "2026-12-12T11:30:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Fri 7:30a\u20134:30p",
+    "phone": "(210) 555-0117",
+    "website": "https://example.com/datapointdental",
+    "languages": [
+      "English"
+    ],
+    "flags": [
+      "Listed in directory, not yet phone-verified"
+    ],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "den-003",
+    "category": "dental",
+    "name": "Dr. Samuel Ortiz",
+    "practice": "Medical Center Family Dentistry",
+    "specialty": "Family Dentistry",
+    "address": "4411 Medical Dr, Suite 120, San Antonio, TX 78229",
+    "lat": 29.5101,
+    "lng": -98.5829,
+    "distanceMi": 1.1,
+    "driveMin": 5,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "PPO Premier",
+      "inNetwork": true,
+      "verified": "phone"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.9,
+        "count": 421
+      },
+      {
+        "source": "Zocdoc",
+        "score": 4.8,
+        "count": 139
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Exceptional with anxious patients",
+        "Often runs on time"
+      ],
+      "cons": [
+        "Popular Saturday slots book far ahead"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 cleaning",
+        "estimateUsd": 0,
+        "note": "Office phone-confirmed preventive cleaning copay"
+      },
+      {
+        "label": "new patient exam",
+        "estimateUsd": 0
+      },
+      {
+        "label": "bitewing X-rays",
+        "estimateUsd": [
+          15,
+          28
+        ]
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-08T09:30:00-06:00",
+      "source": "phone",
+      "slots": [
+        "2026-12-08T09:30:00-06:00",
+        "2026-12-09T14:00:00-06:00",
+        "2026-12-15T08:30:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Sat 8a\u20134p",
+    "phone": "(210) 555-0188",
+    "website": "https://example.com/mcfamilydental",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "flags": [],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "den-004",
+    "category": "dental",
+    "name": "Dr. Priya Nair",
+    "practice": "Fredericksburg Smile Studio",
+    "specialty": "General Dentistry",
+    "address": "5830 Fredericksburg Rd, San Antonio, TX 78229",
+    "lat": 29.5156,
+    "lng": -98.5799,
+    "distanceMi": 2.5,
+    "driveMin": 8,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "PPO Premier",
+      "inNetwork": false,
+      "verified": "unverified"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.2,
+        "count": 97
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Affordable membership plan for uninsured care"
+      ],
+      "cons": [
+        "Evening appointments available"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 cleaning",
+        "estimateUsd": [
+          85,
+          120
+        ],
+        "note": "Out-of-network estimate before reimbursement"
+      },
+      {
+        "label": "new patient exam",
+        "estimateUsd": [
+          45,
+          70
+        ]
+      },
+      {
+        "label": "bitewing X-rays",
+        "estimateUsd": [
+          35,
+          55
+        ]
+      }
+    ],
+    "availability": {
+      "source": "unknown"
+    },
+    "hours": "Tue\u2013Fri 9a\u20136p \u00b7 Sat 9a\u20131p",
+    "phone": "(210) 555-0164",
+    "website": null,
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "flags": [
+      "Out-of-network or listing could not be verified",
+      "Call to confirm total visit price"
+    ],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "den-005",
+    "category": "dental",
+    "name": "Dr. Jonah Park",
+    "practice": "Oak Hills Dental Care",
+    "specialty": "General Dentistry",
+    "address": "4801 Fredericksburg Rd, San Antonio, TX 78229",
+    "lat": 29.5171,
+    "lng": -98.566,
+    "distanceMi": 3.4,
+    "driveMin": 10,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "PPO Premier",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": false,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.7,
+        "count": 236
+      },
+      {
+        "source": "Healthgrades",
+        "score": 4.5,
+        "count": 73
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Clear treatment plans with printed estimates",
+        "Efficient hygienist team"
+      ],
+      "cons": [
+        "Not accepting new patients at this time"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 cleaning",
+        "estimateUsd": 0
+      },
+      {
+        "label": "periodic exam",
+        "estimateUsd": 0
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-16T10:30:00-06:00",
+      "source": "online",
+      "slots": [
+        "2026-12-16T10:30:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Thu 8a\u20135p",
+    "phone": "(210) 555-0129",
+    "website": "https://example.com/oakhillsdental",
+    "languages": [
+      "English",
+      "Korean"
+    ],
+    "flags": [
+      "Not accepting new patients"
+    ],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "hea-001",
+    "category": "health",
+    "name": "Dr. Lauren Chen",
+    "practice": "Medical Center Primary Care",
+    "specialty": "Internal Medicine",
+    "address": "7940 Floyd Curl Dr, Suite 400, San Antonio, TX 78229",
+    "lat": 29.507,
+    "lng": -98.5807,
+    "distanceMi": 1.5,
+    "driveMin": 6,
+    "network": {
+      "insurer": "Aetna",
+      "plan": "Choice POS II",
+      "inNetwork": true,
+      "verified": "phone"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.8,
+        "count": 204
+      },
+      {
+        "source": "Healthgrades",
+        "score": 4.9,
+        "count": 116
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Thorough visits without feeling rushed",
+        "Portal responses usually same day"
+      ],
+      "cons": [
+        "First appointment can run longer than scheduled"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 primary care visit",
+        "estimateUsd": 25,
+        "note": "In-network office visit copay phone-confirmed"
+      },
+      {
+        "label": "annual physical",
+        "estimateUsd": 0
+      },
+      {
+        "label": "basic labs",
+        "estimateUsd": [
+          10,
+          45
+        ]
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-09T10:15:00-06:00",
+      "source": "online",
+      "slots": [
+        "2026-12-09T10:15:00-06:00",
+        "2026-12-10T14:45:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Fri 8a\u20135p",
+    "phone": "(210) 555-0131",
+    "website": "https://example.com/mcprimarycare",
+    "languages": [
+      "English",
+      "Mandarin"
+    ],
+    "flags": [],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "hea-002",
+    "category": "health",
+    "name": "Dr. Marcus Bell",
+    "practice": "Floyd Curl Family Medicine",
+    "specialty": "Family Medicine",
+    "address": "7703 Floyd Curl Dr, San Antonio, TX 78229",
+    "lat": 29.5055,
+    "lng": -98.5768,
+    "distanceMi": 2.0,
+    "driveMin": 7,
+    "network": {
+      "insurer": "Aetna",
+      "plan": "Choice POS II",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.5,
+        "count": 167
+      },
+      {
+        "source": "Zocdoc",
+        "score": 4.6,
+        "count": 92
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Same-day sick visits often available",
+        "Good continuity for family care"
+      ],
+      "cons": [
+        "Front desk hold times can be long"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 primary care visit",
+        "estimateUsd": 25
+      },
+      {
+        "label": "annual physical",
+        "estimateUsd": 0
+      },
+      {
+        "label": "basic labs",
+        "estimateUsd": [
+          15,
+          60
+        ]
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-08T16:00:00-06:00",
+      "source": "online",
+      "slots": [
+        "2026-12-08T16:00:00-06:00",
+        "2026-12-11T09:20:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Fri 7:30a\u20135:30p",
+    "phone": "(210) 555-0176",
+    "website": "https://example.com/floydfamily",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "flags": [
+      "Listed in directory, not yet phone-verified"
+    ],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "hea-003",
+    "category": "health",
+    "name": "Dr. Amara Osei",
+    "practice": "Huebner Oaks Health",
+    "specialty": "Internal Medicine",
+    "address": "8615 Huebner Rd, San Antonio, TX 78240",
+    "lat": 29.5256,
+    "lng": -98.592,
+    "distanceMi": 4.2,
+    "driveMin": 12,
+    "network": {
+      "insurer": "Aetna",
+      "plan": "Choice POS II",
+      "inNetwork": true,
+      "verified": "phone"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.7,
+        "count": 238
+      },
+      {
+        "source": "Healthgrades",
+        "score": 4.6,
+        "count": 101
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Explains options clearly and conservatively",
+        "Strong chronic-condition follow-up"
+      ],
+      "cons": [
+        "Not much evening availability"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 primary care visit",
+        "estimateUsd": 20,
+        "note": "Copay confirmed by office on 12/5"
+      },
+      {
+        "label": "annual physical",
+        "estimateUsd": 0
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-12T08:40:00-06:00",
+      "source": "phone",
+      "slots": [
+        "2026-12-12T08:40:00-06:00",
+        "2026-12-15T11:10:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Thu 8a\u20134:30p \u00b7 Fri 8a\u201312p",
+    "phone": "(210) 555-0153",
+    "website": null,
+    "languages": [
+      "English"
+    ],
+    "flags": [],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "hea-004",
+    "category": "health",
+    "name": "Dr. Nico Alvarez",
+    "practice": "Westover Hills Primary Care",
+    "specialty": "Family Medicine",
+    "address": "5126 Medical Dr, San Antonio, TX 78229",
+    "lat": 29.5143,
+    "lng": -98.5904,
+    "distanceMi": 2.8,
+    "driveMin": 9,
+    "network": {
+      "insurer": "Aetna",
+      "plan": "Choice POS II",
+      "inNetwork": true,
+      "verified": "unverified"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.1,
+        "count": 73
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Short waits reported by several patients",
+        "Convenient location near Medical Center"
+      ],
+      "cons": [
+        "Fewer recent reviews than peers"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 primary care visit",
+        "estimateUsd": [
+          20,
+          40
+        ],
+        "note": "Estimate only; plan listing needs confirmation"
+      },
+      {
+        "label": "annual physical",
+        "estimateUsd": 0
+      }
+    ],
+    "availability": {
+      "source": "unknown"
+    },
+    "hours": "Mon\u2013Fri 8:30a\u20135p",
+    "phone": "(210) 555-0108",
+    "website": "https://example.com/westoverprimary",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "flags": [
+      "Network participation is unverified"
+    ],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "hea-005",
+    "category": "health",
+    "name": "Dr. Tess Whitfield",
+    "practice": "Babcock Road Clinic",
+    "specialty": "Internal Medicine",
+    "address": "6011 Babcock Rd, San Antonio, TX 78240",
+    "lat": 29.5361,
+    "lng": -98.596,
+    "distanceMi": 5.6,
+    "driveMin": 14,
+    "network": {
+      "insurer": "Aetna",
+      "plan": "Choice POS II",
+      "inNetwork": false,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.6,
+        "count": 155
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Highly rated diagnostic thoroughness",
+        "Evening slots twice weekly"
+      ],
+      "cons": [
+        "Out-of-network for the current plan"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 primary care visit",
+        "estimateUsd": [
+          110,
+          180
+        ],
+        "note": "Out-of-network self-pay estimate"
+      },
+      {
+        "label": "annual physical",
+        "estimateUsd": [
+          160,
+          240
+        ]
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-10T17:30:00-06:00",
+      "source": "online",
+      "slots": [
+        "2026-12-10T17:30:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Fri 9a\u20136p",
+    "phone": "(210) 555-0191",
+    "website": null,
+    "languages": [
+      "English"
+    ],
+    "flags": [
+      "Out-of-network for Aetna Choice POS II"
+    ],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "vis-001",
+    "category": "vision",
+    "name": "Dr. Sofia Martel",
+    "practice": "Medical Center Eye Studio",
+    "specialty": "Optometry",
+    "address": "7402 Louis Pasteur Dr, Suite 105, San Antonio, TX 78229",
+    "lat": 29.5081,
+    "lng": -98.5737,
+    "distanceMi": 2.0,
+    "driveMin": 7,
+    "network": {
+      "insurer": "VSP",
+      "plan": "Signature Plan",
+      "inNetwork": true,
+      "verified": "phone"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.9,
+        "count": 288
+      },
+      {
+        "source": "Yelp",
+        "score": 4.7,
+        "count": 96
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Excellent frame selection with transparent pricing",
+        "Careful, unhurried exams"
+      ],
+      "cons": [
+        "Designer frames can exceed allowance quickly"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 eye exam",
+        "estimateUsd": 10,
+        "note": "Exam copay phone-confirmed"
+      },
+      {
+        "label": "frames allowance",
+        "estimateUsd": 150,
+        "note": "VSP allowance; you pay over"
+      },
+      {
+        "label": "standard lenses",
+        "estimateUsd": [
+          25,
+          70
+        ],
+        "note": "After plan lens coverage, depending on options"
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-08T11:00:00-06:00",
+      "source": "online",
+      "slots": [
+        "2026-12-08T11:00:00-06:00",
+        "2026-12-09T15:20:00-06:00",
+        "2026-12-12T10:40:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Sat 9a\u20136p",
+    "phone": "(210) 555-0149",
+    "website": "https://example.com/mceyestudio",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "flags": [],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "vis-002",
+    "category": "vision",
+    "name": "Dr. Aaron Kim",
+    "practice": "Datapoint Vision Care",
+    "specialty": "Optometry",
+    "address": "7115 Datapoint Dr, San Antonio, TX 78229",
+    "lat": 29.513,
+    "lng": -98.578,
+    "distanceMi": 1.6,
+    "driveMin": 6,
+    "network": {
+      "insurer": "VSP",
+      "plan": "Signature Plan",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.6,
+        "count": 193
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Fast glasses turnaround",
+        "Good at explaining lens options"
+      ],
+      "cons": [
+        "Small frame inventory"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 eye exam",
+        "estimateUsd": 10
+      },
+      {
+        "label": "frames allowance",
+        "estimateUsd": 150,
+        "note": "Frames allowance $150 \u00b7 you pay over"
+      },
+      {
+        "label": "progressive lens upgrade",
+        "estimateUsd": [
+          80,
+          175
+        ]
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-10T14:10:00-06:00",
+      "source": "online",
+      "slots": [
+        "2026-12-10T14:10:00-06:00",
+        "2026-12-14T12:00:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Fri 9a\u20135:30p",
+    "phone": "(210) 555-0122",
+    "website": "https://example.com/datapointvision",
+    "languages": [
+      "English",
+      "Korean"
+    ],
+    "flags": [
+      "Listed in directory, not yet phone-verified"
+    ],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "vis-003",
+    "category": "vision",
+    "name": "Dr. Noelle Grant",
+    "practice": "Fredericksburg Optical & Eye Care",
+    "specialty": "Optometry",
+    "address": "5822 Fredericksburg Rd, San Antonio, TX 78229",
+    "lat": 29.5154,
+    "lng": -98.5789,
+    "distanceMi": 2.6,
+    "driveMin": 8,
+    "network": {
+      "insurer": "VSP",
+      "plan": "Signature Plan",
+      "inNetwork": true,
+      "verified": "phone"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.8,
+        "count": 341
+      },
+      {
+        "source": "Zocdoc",
+        "score": 4.7,
+        "count": 74
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Great with first-time glasses wearers",
+        "Staff actively maximizes benefits"
+      ],
+      "cons": [
+        "Saturday appointments fill quickly"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 eye exam",
+        "estimateUsd": 10,
+        "note": "Copay confirmed by phone"
+      },
+      {
+        "label": "frames allowance",
+        "estimateUsd": 150,
+        "note": "Frames allowance $150 \u00b7 you pay over"
+      },
+      {
+        "label": "anti-reflective coating",
+        "estimateUsd": [
+          35,
+          65
+        ]
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-09T09:00:00-06:00",
+      "source": "phone",
+      "slots": [
+        "2026-12-09T09:00:00-06:00",
+        "2026-12-11T16:30:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Sat 8:30a\u20135p",
+    "phone": "(210) 555-0181",
+    "website": null,
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "flags": [],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "vis-004",
+    "category": "vision",
+    "name": "Dr. Miles Tran",
+    "practice": "Huebner Vision Collective",
+    "specialty": "Optometry",
+    "address": "8527 Huebner Rd, San Antonio, TX 78240",
+    "lat": 29.5249,
+    "lng": -98.5912,
+    "distanceMi": 4.1,
+    "driveMin": 12,
+    "network": {
+      "insurer": "VSP",
+      "plan": "Signature Plan",
+      "inNetwork": false,
+      "verified": "unverified"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.3,
+        "count": 118
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Trendy frame selection",
+        "Transparent self-pay pricing"
+      ],
+      "cons": [
+        "VSP participation could not be verified"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 eye exam",
+        "estimateUsd": [
+          79,
+          99
+        ],
+        "note": "Self-pay estimate if VSP cannot be verified"
+      },
+      {
+        "label": "frames allowance",
+        "estimateUsd": 0,
+        "note": "No verified allowance; typical frames start at $119"
+      },
+      {
+        "label": "standard lenses",
+        "estimateUsd": [
+          70,
+          140
+        ]
+      }
+    ],
+    "availability": {
+      "source": "unknown"
+    },
+    "hours": "Tue\u2013Sat 10a\u20136p",
+    "phone": "(210) 555-0114",
+    "website": "https://example.com/huebnervision",
+    "languages": [
+      "English",
+      "Vietnamese"
+    ],
+    "flags": [
+      "Network participation is unverified"
+    ],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  },
+  {
+    "id": "vis-005",
+    "category": "vision",
+    "name": "Dr. Camille Ford",
+    "practice": "Babcock Eye & Eyewear",
+    "specialty": "Optometry",
+    "address": "5903 Babcock Rd, San Antonio, TX 78240",
+    "lat": 29.5345,
+    "lng": -98.5948,
+    "distanceMi": 5.2,
+    "driveMin": 14,
+    "network": {
+      "insurer": "VSP",
+      "plan": "Signature Plan",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": false,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.5,
+        "count": 149
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Precise prescriptions and patient communication",
+        "Good contact lens fitting experience"
+      ],
+      "cons": [
+        "Not accepting new patients right now"
+      ]
+    },
+    "cost": [
+      {
+        "label": "your est. cost \u00b7 eye exam",
+        "estimateUsd": 10
+      },
+      {
+        "label": "frames allowance",
+        "estimateUsd": 150,
+        "note": "Frames allowance $150 \u00b7 you pay over"
+      }
+    ],
+    "availability": {
+      "nextOpen": "2026-12-18T13:30:00-06:00",
+      "source": "online",
+      "slots": [
+        "2026-12-18T13:30:00-06:00"
+      ]
+    },
+    "hours": "Mon\u2013Fri 9a\u20135p",
+    "phone": "(210) 555-0167",
+    "website": null,
+    "languages": [
+      "English"
+    ],
+    "flags": [
+      "Not accepting new patients"
+    ],
+    "status": "pending",
+    "updatedAt": "2026-12-07T14:30:00.000Z"
+  }
+]

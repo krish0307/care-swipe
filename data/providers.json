@@ -1,0 +1,1001 @@
+[
+  {
+    "id": "d-all-about-smiles",
+    "category": "dental",
+    "name": "All About Smiles",
+    "specialty": "General dentistry",
+    "address": "9480 Huebner Rd Ste 400, San Antonio, TX 78240",
+    "lat": 29.5299918,
+    "lng": -98.5918424,
+    "distanceMi": 2.9,
+    "driveMin": 11,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "Delta Dental PPO",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 5,
+        "count": 474
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "474 Google reviews at 5.0",
+        "Close to both Newell Farm and Datapoint"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "cleaning + exam + X-rays",
+        "estimateUsd": [
+          0,
+          15
+        ],
+        "note": "Cleanings 100% in-network; exams/X-rays 90–100%; 2026 deductible already met"
+      },
+      {
+        "label": "Annual max remaining (2026)",
+        "estimateUsd": 1889,
+        "note": "Resets Jan 1"
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "phone": "(210) 342-2000",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 11 min from Newell Farm, 8 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:47:18.055Z"
+  },
+  {
+    "id": "d-pearl",
+    "category": "dental",
+    "name": "Pearl Dentistry",
+    "specialty": "General dentistry",
+    "address": "8714 Fredericksburg Rd Ste 106, San Antonio, TX 78240",
+    "lat": 29.5238192,
+    "lng": -98.5739473,
+    "distanceMi": 3.9,
+    "driveMin": 14,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "Delta Dental PPO",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.9,
+        "count": 512
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "512 Google reviews at 4.9"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "cleaning + exam + X-rays",
+        "estimateUsd": [
+          0,
+          15
+        ],
+        "note": "Cleanings 100% in-network; exams/X-rays 90–100%; 2026 deductible already met"
+      },
+      {
+        "label": "Annual max remaining (2026)",
+        "estimateUsd": 1889,
+        "note": "Resets Jan 1"
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "phone": "(210) 910-1111",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 14 min from Newell Farm, 4 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:47:18.121Z"
+  },
+  {
+    "id": "d-south-texas-smiles",
+    "category": "dental",
+    "name": "South Texas Smiles",
+    "specialty": "General dentistry",
+    "address": "10007 Huebner Rd Ste 103, San Antonio, TX 78240",
+    "lat": 29.537018,
+    "lng": -98.587402,
+    "distanceMi": 2.7,
+    "driveMin": 11,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "Delta Dental PPO",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.9,
+        "count": 311
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "5 in-network dentists on staff",
+        "Close to both Newell Farm and Datapoint"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "cleaning + exam + X-rays",
+        "estimateUsd": [
+          0,
+          15
+        ],
+        "note": "Cleanings 100% in-network; exams/X-rays 90–100%; 2026 deductible already met"
+      },
+      {
+        "label": "Annual max remaining (2026)",
+        "estimateUsd": 1889,
+        "note": "Resets Jan 1"
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "phone": "(210) 614-3898",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Est. drive: 11 min from Newell Farm, 8 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:42:23.910Z"
+  },
+  {
+    "id": "d-colony",
+    "category": "dental",
+    "name": "Colony Dental Care",
+    "specialty": "General dentistry",
+    "address": "3740 Colony Dr Ste 254, San Antonio, TX 78230",
+    "lat": 29.530311,
+    "lng": -98.559329,
+    "distanceMi": 4.3,
+    "driveMin": 15,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "Delta Dental PPO",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.9,
+        "count": 400
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "2 in-network dentists on staff"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "cleaning + exam + X-rays",
+        "estimateUsd": [
+          0,
+          15
+        ],
+        "note": "Cleanings 100% in-network; exams/X-rays 90–100%; 2026 deductible already met"
+      },
+      {
+        "label": "Annual max remaining (2026)",
+        "estimateUsd": 1889,
+        "note": "Resets Jan 1"
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "phone": "(210) 690-5170",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Est. drive: 15 min from Newell Farm, 5 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:42:27.709Z"
+  },
+  {
+    "id": "d-north-babcock",
+    "category": "dental",
+    "name": "North Babcock Dental Care",
+    "specialty": "General dentistry",
+    "address": "5970 Babcock Rd, San Antonio, TX 78240",
+    "lat": 29.5295219,
+    "lng": -98.6033425,
+    "distanceMi": 2.7,
+    "driveMin": 11,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "Delta Dental PPO",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.9,
+        "count": 368
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "3 in-network dentists on staff",
+        "Close to both Newell Farm and Datapoint"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "cleaning + exam + X-rays",
+        "estimateUsd": [
+          0,
+          15
+        ],
+        "note": "Cleanings 100% in-network; exams/X-rays 90–100%; 2026 deductible already met"
+      },
+      {
+        "label": "Annual max remaining (2026)",
+        "estimateUsd": 1889,
+        "note": "Resets Jan 1"
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "phone": "(210) 691-1200",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Est. drive: 11 min from Newell Farm, 10 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:42:29.428Z"
+  },
+  {
+    "id": "d-comfort-babcock",
+    "category": "dental",
+    "name": "Comfort Dental Babcock",
+    "specialty": "General dentistry",
+    "address": "6565 Babcock Rd Ste 1, San Antonio, TX 78249",
+    "lat": 29.5560875,
+    "lng": -98.6143887,
+    "distanceMi": 3.8,
+    "driveMin": 14,
+    "network": {
+      "insurer": "Delta Dental",
+      "plan": "Delta Dental PPO",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.8,
+        "count": 549
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "549 Google reviews at 4.8",
+        "3 in-network dentists on staff"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "cleaning + exam + X-rays",
+        "estimateUsd": [
+          0,
+          15
+        ],
+        "note": "Cleanings 100% in-network; exams/X-rays 90–100%; 2026 deductible already met"
+      },
+      {
+        "label": "Annual max remaining (2026)",
+        "estimateUsd": 1889,
+        "note": "Resets Jan 1"
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "phone": "(210) 904-2888",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Est. drive: 5 min from Newell Farm, 14 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:42:32.867Z"
+  },
+  {
+    "id": "v-arredondo",
+    "category": "vision",
+    "name": "Arredondo Vision Care",
+    "practice": "Dr. Annela Arredondo & Associates",
+    "specialty": "Optometry",
+    "address": "12730 W Interstate 10 Ste 310A, San Antonio, TX 78230",
+    "lat": 29.5623089,
+    "lng": -98.5929681,
+    "distanceMi": 3.3,
+    "driveMin": 13,
+    "network": {
+      "insurer": "VSP",
+      "plan": "VSP Signature",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": null,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.9,
+        "count": 590
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "590 Google reviews at 4.9",
+        "Open Saturdays"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "eye exam (WellVision)",
+        "estimateUsd": 10,
+        "note": "Covers exam and/or eyewear; ask for a copy of your prescription"
+      },
+      {
+        "label": "Frames allowance",
+        "estimateUsd": 150,
+        "note": "$170 on featured brands; 20% off overage. Can be used for non-prescription sunglasses (LightCare)"
+      },
+      {
+        "label": "Contacts allowance (instead of glasses)",
+        "estimateUsd": 130
+      },
+      {
+        "label": "Retinal imaging (optional)",
+        "estimateUsd": [
+          0,
+          39
+        ]
+      },
+      {
+        "label": "Contact lens exam (only if you want contacts)",
+        "estimateUsd": [
+          0,
+          60
+        ]
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "hours": "Mon–Fri 9–6 · Sat 9–4",
+    "phone": "(210) 690-2002",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 7 min from Newell Farm, 13 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:47:18.185Z"
+  },
+  {
+    "id": "v-wood-vision-source",
+    "category": "vision",
+    "name": "Wood Vision Source",
+    "specialty": "Optometry",
+    "address": "8910 Bandera Rd Ste 105, San Antonio, TX 78250",
+    "lat": 29.5274375,
+    "lng": -98.6400081,
+    "distanceMi": 4.4,
+    "driveMin": 16,
+    "network": {
+      "insurer": "VSP",
+      "plan": "VSP Signature",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": null,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.9,
+        "count": 572
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "572 Google reviews at 4.9",
+        "VSP Premier Edge: extra rebates and eyewear guarantee"
+      ],
+      "cons": [
+        "~16 min from Datapoint Dr"
+      ]
+    },
+    "cost": [
+      {
+        "label": "eye exam (WellVision)",
+        "estimateUsd": 10,
+        "note": "Covers exam and/or eyewear; ask for a copy of your prescription"
+      },
+      {
+        "label": "Frames allowance",
+        "estimateUsd": 150,
+        "note": "$170 on featured brands; 20% off overage. Can be used for non-prescription sunglasses (LightCare)"
+      },
+      {
+        "label": "Contacts allowance (instead of glasses)",
+        "estimateUsd": 130
+      },
+      {
+        "label": "Retinal imaging (optional)",
+        "estimateUsd": [
+          0,
+          39
+        ]
+      },
+      {
+        "label": "Contact lens exam (only if you want contacts)",
+        "estimateUsd": [
+          0,
+          60
+        ]
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "hours": "Mon–Thu 9–6 · Fri 9–5",
+    "phone": "(210) 682-4300",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 12 min from Newell Farm, 16 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:47:18.248Z"
+  },
+  {
+    "id": "v-in-focus",
+    "category": "vision",
+    "name": "In Focus Eyecare Center",
+    "specialty": "Optometry",
+    "address": "7213 Bandera Rd, San Antonio, TX 78238",
+    "lat": 29.505257,
+    "lng": -98.627139,
+    "distanceMi": 4.2,
+    "driveMin": 15,
+    "network": {
+      "insurer": "VSP",
+      "plan": "VSP Signature",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": null,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.8,
+        "count": 395
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "VSP Premier Edge: extra rebates and eyewear guarantee",
+        "Open Saturdays"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "eye exam (WellVision)",
+        "estimateUsd": 10,
+        "note": "Covers exam and/or eyewear; ask for a copy of your prescription"
+      },
+      {
+        "label": "Frames allowance",
+        "estimateUsd": 150,
+        "note": "$170 on featured brands; 20% off overage. Can be used for non-prescription sunglasses (LightCare)"
+      },
+      {
+        "label": "Contacts allowance (instead of glasses)",
+        "estimateUsd": 130
+      },
+      {
+        "label": "Retinal imaging (optional)",
+        "estimateUsd": [
+          0,
+          39
+        ]
+      },
+      {
+        "label": "Contact lens exam (only if you want contacts)",
+        "estimateUsd": [
+          0,
+          60
+        ]
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "hours": "Mon–Fri 9–6 · Sat 9:30–3:30",
+    "phone": "(210) 520-6548",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Est. drive: 15 min from Newell Farm, 14 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:43:15.524Z"
+  },
+  {
+    "id": "v-bluebonnet",
+    "category": "vision",
+    "name": "Bluebonnet Eye Care",
+    "specialty": "Optometry",
+    "address": "9823 W Interstate 10, San Antonio, TX 78230",
+    "lat": 29.5325573,
+    "lng": -98.5619822,
+    "distanceMi": 4.1,
+    "driveMin": 15,
+    "network": {
+      "insurer": "VSP",
+      "plan": "VSP Signature",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": null,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.8,
+        "count": 198
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Open Saturdays"
+      ],
+      "cons": [
+        "Fewer reviews than other picks"
+      ]
+    },
+    "cost": [
+      {
+        "label": "eye exam (WellVision)",
+        "estimateUsd": 10,
+        "note": "Covers exam and/or eyewear; ask for a copy of your prescription"
+      },
+      {
+        "label": "Frames allowance",
+        "estimateUsd": 150,
+        "note": "$170 on featured brands; 20% off overage. Can be used for non-prescription sunglasses (LightCare)"
+      },
+      {
+        "label": "Contacts allowance (instead of glasses)",
+        "estimateUsd": 130
+      },
+      {
+        "label": "Retinal imaging (optional)",
+        "estimateUsd": [
+          0,
+          39
+        ]
+      },
+      {
+        "label": "Contact lens exam (only if you want contacts)",
+        "estimateUsd": [
+          0,
+          60
+        ]
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "hours": "Mon–Fri 9–5 · Sat 9–2",
+    "phone": "(210) 696-6500",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Est. drive: 15 min from Newell Farm, 6 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:43:17.804Z"
+  },
+  {
+    "id": "v-bella-huebner",
+    "category": "vision",
+    "name": "Bella Optical Huebner",
+    "specialty": "Optometry",
+    "address": "9577 Huebner Rd Ste 3, San Antonio, TX 78240",
+    "lat": 29.5320377,
+    "lng": -98.5925116,
+    "distanceMi": 2.8,
+    "driveMin": 11,
+    "network": {
+      "insurer": "VSP",
+      "plan": "VSP Signature",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": null,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.7,
+        "count": 467
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "467 Google reviews at 4.7",
+        "Open Saturdays",
+        "Close to both Newell Farm and Datapoint"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "eye exam (WellVision)",
+        "estimateUsd": 10,
+        "note": "Covers exam and/or eyewear; ask for a copy of your prescription"
+      },
+      {
+        "label": "Frames allowance",
+        "estimateUsd": 150,
+        "note": "$170 on featured brands; 20% off overage. Can be used for non-prescription sunglasses (LightCare)"
+      },
+      {
+        "label": "Contacts allowance (instead of glasses)",
+        "estimateUsd": 130
+      },
+      {
+        "label": "Retinal imaging (optional)",
+        "estimateUsd": [
+          0,
+          39
+        ]
+      },
+      {
+        "label": "Contact lens exam (only if you want contacts)",
+        "estimateUsd": [
+          0,
+          60
+        ]
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "hours": "Mon–Fri 9–6 · Sat 9–1",
+    "phone": "(210) 641-4999",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Est. drive: 11 min from Newell Farm, 8 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:43:20.802Z"
+  },
+  {
+    "id": "v-eyetx-dezavala",
+    "category": "vision",
+    "name": "EyeTX Vision Center – De Zavala",
+    "specialty": "Optometry",
+    "address": "5230 De Zavala Rd Ste 216, San Antonio, TX 78249",
+    "lat": 29.5636446,
+    "lng": -98.5879699,
+    "distanceMi": 3.2,
+    "driveMin": 12,
+    "network": {
+      "insurer": "VSP",
+      "plan": "VSP Signature",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": null,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.7,
+        "count": 470
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "470 Google reviews at 4.7",
+        "Close to both Newell Farm and Datapoint"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "eye exam (WellVision)",
+        "estimateUsd": 10,
+        "note": "Covers exam and/or eyewear; ask for a copy of your prescription"
+      },
+      {
+        "label": "Frames allowance",
+        "estimateUsd": 150,
+        "note": "$170 on featured brands; 20% off overage. Can be used for non-prescription sunglasses (LightCare)"
+      },
+      {
+        "label": "Contacts allowance (instead of glasses)",
+        "estimateUsd": 130
+      },
+      {
+        "label": "Retinal imaging (optional)",
+        "estimateUsd": [
+          0,
+          39
+        ]
+      },
+      {
+        "label": "Contact lens exam (only if you want contacts)",
+        "estimateUsd": [
+          0,
+          60
+        ]
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "hours": "Call to confirm hours",
+    "phone": "(210) 694-0500",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Est. drive: 8 min from Newell Farm, 12 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:43:23.442Z"
+  },
+  {
+    "id": "h-dominion",
+    "category": "health",
+    "name": "Dominion Health – Medical Center",
+    "practice": "Dr. Yasmeen Agha, MD · Dr. Mojda Sidiqi, MD",
+    "specialty": "Family medicine",
+    "address": "9647 Huebner Rd, San Antonio, TX 78240",
+    "lat": 29.5331543,
+    "lng": -98.591304,
+    "distanceMi": 2.8,
+    "driveMin": 11,
+    "network": {
+      "insurer": "Aetna",
+      "plan": "Choice POS II",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.9,
+        "count": 279
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "2 in-network doctors on staff",
+        "Close to both Newell Farm and Datapoint"
+      ],
+      "cons": [
+        "Review details not yet read"
+      ]
+    },
+    "cost": [
+      {
+        "label": "annual physical (preventive)",
+        "estimateUsd": 0,
+        "note": "Aetna covers preventive care 100% in-network"
+      },
+      {
+        "label": "Screening labs (e.g. cholesterol, diabetes, HIV)",
+        "estimateUsd": 0,
+        "note": "Free when billed as preventive at an in-network lab (e.g. Quest/Labcorp). Ask the office to code them as preventive"
+      },
+      {
+        "label": "Extra labs beyond screening (worst case)",
+        "estimateUsd": [
+          0,
+          1215
+        ],
+        "note": "Counts toward your remaining 2026 deductible ($1,215 of $1,800)"
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "phone": "(210) 944-8855",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 11 min from Newell Farm, 8 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:47:18.313Z"
+  },
+  {
+    "id": "h-health210",
+    "category": "health",
+    "name": "HEALTH 210 Primary Care – Medical Center",
+    "practice": "Dr. Faraz Fiazuddin, MD",
+    "specialty": "Internal medicine",
+    "address": "2128 Babcock Rd Bldg 1, San Antonio, TX 78229",
+    "lat": 29.5021335,
+    "lng": -98.5819081,
+    "distanceMi": 4.9,
+    "driveMin": 17,
+    "network": {
+      "insurer": "Aetna",
+      "plan": "Choice POS II",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.8,
+        "count": 272
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [],
+      "cons": [
+        "~17 min from Newell Farm"
+      ]
+    },
+    "cost": [
+      {
+        "label": "annual physical (preventive)",
+        "estimateUsd": 0,
+        "note": "Aetna covers preventive care 100% in-network"
+      },
+      {
+        "label": "Screening labs (e.g. cholesterol, diabetes, HIV)",
+        "estimateUsd": 0,
+        "note": "Free when billed as preventive at an in-network lab (e.g. Quest/Labcorp). Ask the office to code them as preventive"
+      },
+      {
+        "label": "Extra labs beyond screening (worst case)",
+        "estimateUsd": [
+          0,
+          1215
+        ],
+        "note": "Counts toward your remaining 2026 deductible ($1,215 of $1,800)"
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "phone": "(210) 352-5200",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "approved",
+    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 17 min from Newell Farm, 7 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:47:18.380Z"
+  },
+  {
+    "id": "h-shavano",
+    "category": "health",
+    "name": "Shavano Family Practice",
+    "practice": "Dr. Mitchell Finnie, MD",
+    "specialty": "Family medicine",
+    "address": "12000 Huebner Rd Ste 104, San Antonio, TX 78230",
+    "lat": 29.5528766,
+    "lng": -98.56969,
+    "distanceMi": 3,
+    "driveMin": 12,
+    "network": {
+      "insurer": "Aetna",
+      "plan": "Choice POS II",
+      "inNetwork": true,
+      "verified": "directory"
+    },
+    "acceptingNew": true,
+    "ratings": [
+      {
+        "source": "Google",
+        "score": 4.4,
+        "count": 188
+      },
+      {
+        "source": "Aetna",
+        "score": 4,
+        "count": 12
+      }
+    ],
+    "reviewHighlights": {
+      "pros": [
+        "Close to both Newell Farm and Datapoint"
+      ],
+      "cons": [
+        "Fewer reviews than other picks"
+      ]
+    },
+    "cost": [
+      {
+        "label": "annual physical (preventive)",
+        "estimateUsd": 0,
+        "note": "Aetna covers preventive care 100% in-network"
+      },
+      {
+        "label": "Screening labs (e.g. cholesterol, diabetes, HIV)",
+        "estimateUsd": 0,
+        "note": "Free when billed as preventive at an in-network lab (e.g. Quest/Labcorp). Ask the office to code them as preventive"
+      },
+      {
+        "label": "Extra labs beyond screening (worst case)",
+        "estimateUsd": [
+          0,
+          1215
+        ],
+        "note": "Counts toward your remaining 2026 deductible ($1,215 of $1,800)"
+      }
+    ],
+    "availability": {
+      "source": "phone"
+    },
+    "phone": "(210) 561-2422",
+    "flags": [
+      "In directory; coverage and availability not yet phone-verified"
+    ],
+    "status": "passed",
+    "notes": "Est. drive: 12 min from Newell Farm, 10 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-07T22:43:01.693Z"
+  }
+]

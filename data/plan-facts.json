@@ -1,0 +1,10 @@
+{
+  "_note": "Non-sensitive plan facts used to cross-check Fo's call reports. No DOB, member IDs or phone numbers here; Fo already has those.",
+  "searchArea": "San Antonio, TX near 6610 Newell Farm (78249) and 8665 Datapoint Dr (78229); ~15 min drive",
+  "stayThrough": "2026-12-31",
+  "timeOfDay": "anytime",
+  "dental": { "carrier": "Delta Dental of California", "network": "Delta Dental PPO", "notAcceptable": "Premier-only or out-of-network", "benefitYear": "calendar 2026, resets Jan 1", "deductible": "$50, already met for 2026", "preventive": "cleanings 100% in-network", "diagnostic": "exams/X-rays 90-100%", "annualMaxRemaining": 1888.80, "expectedOOP": "$0-15 for cleaning+exam+X-rays", "visit": "new-patient cleaning + exam + X-rays" },
+  "vision": { "carrier": "VSP", "network": "VSP Signature", "copay": "$10 for exam and/or eyewear", "frameAllowance": "$150 ($170 featured brands), 20% off overage; usable for non-Rx sunglasses (LightCare)", "contactsAllowance": "$130 instead of glasses", "retinalScreening": "up to $39 optional", "benefitYear": "resets January; nothing used in 2026", "excluded": "Costco, Walmart, Sam's Club ($80 allowance)", "visit": "WellVision eye exam; wants written Rx copy" },
+  "medical": { "carrier": "Aetna", "plan": "Choice POS II", "preventive": "annual physical 100% in-network", "deductibleRemaining": 1215.32, "deductible": 1800, "oopMax": 3600, "visit": "new-patient preventive physical + routine screening labs", "labsNote": "screening labs $0 only if billed preventive at an in-network lab" },
+  "rules": { "mode": "availability-only", "noBooking": true, "noHolds": true, "noPurchases": true, "noVoicemailPII": true }
+}
