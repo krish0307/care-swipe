@@ -545,16 +545,20 @@
     "hours": "Mon–Thu 9–6 · Fri 9–5",
     "phone": "(210) 682-4300",
     "flags": [
-      "Earliest: Dec 22 (time/doctor not collected — Fo closed the call early); redial 12:15 CT",
-      "First call left a voicemail (\"Message saved\") despite Fo reporting none"
+      "Earliest: Dec 22 (no time or doctor given) — office hung up on later calls; no more retries",
+      "First call left a voicemail (opener only, no personal details)"
     ],
-    "status": "calling",
+    "status": "approved",
     "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 12 min from Newell Farm, 16 min from Datapoint Dr (straight-line estimate).",
-    "updatedAt": "2026-12-08T17:04:19.140Z",
+    "updatedAt": "2026-12-08T19:02:27.493Z",
     "callLog": [
       {
         "at": "2026-12-08T17:04:19.140Z",
         "summary": "Transcript (retry): Brianna — in-network VSP Signature; soonest new-patient exam Dec 22; hours Mon–Thu 9–6, Fri 9–5."
+      },
+      {
+        "at": "2026-12-08T18:21:36.376Z",
+        "summary": "Fo: office hung up after the opener; retries stopped at your request."
       }
     ]
   },
@@ -925,11 +929,11 @@
     "flags": [
       "All 3 openings are with Dr. Yasmeen Agha (bring ID + insurance card)",
       "Office declined to estimate out-of-pocket cost",
-      "Preventive lab billing & lab name still pending — Fo follow-up call set for 1:00 PM CT"
+      "Preventive lab billing & lab name not asked (retries stopped) — ask when booking"
     ],
     "status": "approved",
     "notes": "VERDICT: earliest physical opening tomorrow Wed Dec 9 11:15 AM, plus Tue Dec 15 2:30 PM and Wed Dec 23 1:00 PM — all with Dr. Yasmeen Agha. Bring ID + insurance card. Lab-billing follow-up at 1:00 PM CT. Est. drive: 11 min from Newell Farm, 8 min from Datapoint Dr.",
-    "updatedAt": "2026-12-08T17:42:11.085Z",
+    "updatedAt": "2026-12-08T19:02:27.493Z",
     "callLog": [
       {
         "at": "2026-12-08T17:04:19.140Z",
