@@ -6,6 +6,7 @@ conversation, plus one item whenever the availability chat gets new turns. Needs
 import json
 import os
 import urllib.request
+from datetime import datetime, timezone
 
 FO = "https://mcp.api.wajo.ai/fo"
 WINDOW_START = "2026-12-08T14:45:00Z"
@@ -65,11 +66,20 @@ def rpc_session():
 
 def main():
     with open(os.environ["EVENT_FILE"]) as f:
-        received = json.load(f).get("received_at", "")
+        event = json.load(f)
+    received = event.get("received_at") or ""
+    if isinstance(received, (int, float)):
+        received = datetime.fromtimestamp(received / 1000 if received > 1e12 else received, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    elif received:
+        received = datetime.fromisoformat(str(received).replace("Z", "+00:00")).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    payload = event.get("payload") or {}
+    is_webhook = "webhook" in str(event.get("event_type", "")) or "webhook" in str(event.get("source", ""))
     with open(os.environ["STATE_FILE"]) as f:
         state = json.load(f)
     out = {"items": []}
-    if received and not (WINDOW_START <= received <= WINDOW_END):
+    if is_webhook and payload.get("type") == "webhook.test":
+        out = {"run": True, "reason": "Wajo webhook test"}
+    elif not is_webhook and received and not (WINDOW_START <= received <= WINDOW_END):
         out = {"run": False, "reason": f"outside call window ({received})"}
     else:
         call = rpc_session()
@@ -85,6 +95,10 @@ def main():
             if len(turns) > state.get("chat_turns", 0):
                 out["items"].append({"id": f"chat-{chat['conversationId']}-{len(turns)}", "title": "Fo posted an update in the availability chat", "conversationId": chat["conversationId"]})
                 state["chat_turns"] = len(turns)
+        hook_conv = (payload.get("reply") or payload.get("message") or {}).get("conversationId")
+        if is_webhook and hook_conv and not any(i.get("conversationId") == hook_conv for i in out["items"]):
+            run_id = (payload.get("reply") or {}).get("runId", payload.get("id", ""))
+            out["items"].append({"id": f"hook-{hook_conv}-{run_id}", "title": "Review conversation from Wajo webhook", "conversationId": hook_conv})
         out["items"] = out["items"][:10]
         state["seen_voice"] = sorted(seen)[-200:]
     with open(os.environ["OUTPUT_FILE"], "w") as f:
