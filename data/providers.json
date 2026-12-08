@@ -74,6 +74,7 @@
     "id": "d-pearl",
     "category": "dental",
     "name": "Pearl Dentistry",
+    "practice": "Dr. Frederiko Gonzales",
     "specialty": "General dentistry",
     "address": "8714 Fredericksburg Rd Ste 106, San Antonio, TX 78240",
     "lat": 29.5238192,
@@ -128,16 +129,20 @@
     },
     "phone": "(210) 910-1111",
     "flags": [
-      "Result via Wajo human caller (no transcript): dentist name and new-patient visit type being re-confirmed",
+      "Re-confirmed via Wajo human caller (no transcript): Lily confirmed Delta Dental PPO (CA, not Premier) and Dr. Frederiko Gonzales for all 3 slots",
       "No cost estimate until they verify plan; bring ID + insurance card"
     ],
     "status": "approved",
-    "notes": "VERDICT: best dental option, openings Dec 9/11/14 (spoke with Lily). Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 14 min from Newell Farm, 4 min from Datapoint Dr (straight-line estimate).",
-    "updatedAt": "2026-12-08T17:04:19.140Z",
+    "notes": "VERDICT: best dental option — Wed Dec 9 2:00 PM, Fri Dec 11 8:00 AM, Mon Dec 14 2:30 PM with Dr. Frederiko Gonzales (full new-patient cleaning + exam + X-rays; spoke with Lily). Est. drive: 14 min from Newell Farm, 4 min from Datapoint Dr.",
+    "updatedAt": "2026-12-08T17:28:02.692Z",
     "callLog": [
       {
         "at": "2026-12-08T17:04:19.140Z",
         "summary": "Human caller via Fo: Lily — in-network Delta Dental PPO, taking new patients; cleaning+exam+X-rays Dec 9 2:00 PM, Dec 11 8:00 AM, Dec 14 2:30 PM."
+      },
+      {
+        "at": "2026-12-08T17:28:02.692Z",
+        "summary": "Human caller via Fo: Lily confirmed all 3 slots are full new-patient cleaning + exam + X-rays with Dr. Frederiko Gonzales; Delta Dental PPO (Delta Dental of California, not just Premier) confirmed."
       }
     ]
   },
@@ -441,21 +446,33 @@
       }
     ],
     "availability": {
-      "source": "phone"
+      "source": "phone",
+      "nextOpen": "2026-12-08T14:20:00-06:00",
+      "slots": [
+        "2026-12-08T14:20:00-06:00",
+        "2026-12-08T14:40:00-06:00",
+        "2026-12-08T15:00:00-06:00",
+        "2026-12-08T15:20:00-06:00"
+      ]
     },
     "hours": "Mon–Fri 9–6 · Sat 9–4",
     "phone": "(210) 690-2002",
     "flags": [
-      "Office said \"plenty of availability today morning and afternoon\" — exact times not collected yet (Fo closed the call early); retry 11:30 CT",
-      "Rx copy / frame allowance questions still open"
+      "Same-day openings Tue Dec 8: Dr. Mills 2:20/3:00/3:20 PM; Dr. Arredondo 2:40/3:00/3:20 PM",
+      "Written glasses Rx provided after exam, but office does NOT sell glasses (no VSP frame allowance there; contacts allowance only)",
+      "Optional extra testing: $39 OptoMap + $20 visual field ($59 total) on top of $10 VSP copay"
     ],
-    "status": "calling",
-    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 7 min from Newell Farm, 13 min from Datapoint Dr (straight-line estimate).",
-    "updatedAt": "2026-12-08T17:04:19.140Z",
+    "status": "approved",
+    "notes": "VERDICT: same-day eye exam today Tue Dec 8 — Dr. Mills 2:20/3:00/3:20 PM or Dr. Arredondo 2:40/3:00/3:20 PM. Written Rx given; no glasses sold here. Bring ID + vision insurance info; registration forms sent by text/email when scheduling. Est. drive: 7 min from Newell Farm, 13 min from Datapoint Dr.",
+    "updatedAt": "2026-12-08T17:41:12.190Z",
     "callLog": [
       {
         "at": "2026-12-08T17:04:19.140Z",
         "summary": "Transcript: in-network VSP Signature yes, accepting new patients, plenty of availability today. Follow-up: Ellie hung up; human caller retry went to voicemail."
+      },
+      {
+        "at": "2026-12-08T17:38:20.460Z",
+        "summary": "Transcript: Tue Dec 8 openings — Dr. Mills 2:20/3:00/3:20 PM, Dr. Arredondo 2:40/3:00/3:20 PM. Bring ID + vision insurance info; forms sent by text/email when scheduling. Copay + optional $39 OptoMap / $20 visual field. Written glasses Rx given; no glasses sold (contacts allowance only)."
       }
     ]
   },
@@ -897,20 +914,31 @@
       }
     ],
     "availability": {
-      "source": "phone"
+      "source": "phone",
+      "nextOpen": "2026-12-09T11:15:00-06:00",
+      "slots": [
+        "2026-12-09T11:15:00-06:00",
+        "2026-12-15T14:30:00-06:00",
+        "2026-12-23T13:00:00-06:00"
+      ]
     },
     "phone": "(210) 944-8855",
     "flags": [
-      "Openings in next 2–3 weeks: office said \"Yes\" then \"No\" — UNCONFIRMED",
-      "Their system was down; redial 11:00 CT"
+      "All 3 openings are with Dr. Yasmeen Agha (bring ID + insurance card)",
+      "Office declined to estimate out-of-pocket cost",
+      "Preventive lab billing & lab name still pending — Fo follow-up call set for 1:00 PM CT"
     ],
-    "status": "calling",
-    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 11 min from Newell Farm, 8 min from Datapoint Dr (straight-line estimate).",
-    "updatedAt": "2026-12-08T17:04:19.140Z",
+    "status": "approved",
+    "notes": "VERDICT: earliest physical opening tomorrow Wed Dec 9 11:15 AM, plus Tue Dec 15 2:30 PM and Wed Dec 23 1:00 PM — all with Dr. Yasmeen Agha. Bring ID + insurance card. Lab-billing follow-up at 1:00 PM CT. Est. drive: 11 min from Newell Farm, 8 min from Datapoint Dr.",
+    "updatedAt": "2026-12-08T17:42:11.085Z",
     "callLog": [
       {
         "at": "2026-12-08T17:04:19.140Z",
         "summary": "Transcript: in-network Aetna Choice POS II yes; Dr. Agha/Sidiqi accepting new Aetna patients yes; openings contradictory. Follow-up: system down."
+      },
+      {
+        "at": "2026-12-08T17:39:54.085Z",
+        "summary": "Transcript: New-patient physical with Dr. Agha — Wed Dec 9 11:15 AM, Tue Dec 15 2:30 PM, Wed Dec 23 1:00 PM. Bring ID + insurance card. Declined cost estimate. Lab billing & rep name pending 1:00 PM CT follow-up."
       }
     ]
   },
