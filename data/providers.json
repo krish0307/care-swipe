@@ -13,7 +13,7 @@
       "insurer": "Delta Dental",
       "plan": "Delta Dental PPO",
       "inNetwork": true,
-      "verified": "directory"
+      "verified": "phone"
     },
     "acceptingNew": true,
     "ratings": [
@@ -48,15 +48,27 @@
       }
     ],
     "availability": {
-      "source": "phone"
+      "source": "phone",
+      "nextOpen": "2027-01-27T09:30:00-06:00",
+      "slots": [
+        "2027-01-27T09:30:00-06:00",
+        "2027-02-03T09:30:00-06:00",
+        "2027-02-09T09:30:00-06:00"
+      ]
     },
     "phone": "(210) 342-2000",
     "flags": [
-      "In directory; coverage and availability not yet phone-verified"
+      "No openings before Dec 31 (earliest Jan 27) — you leave San Antonio Dec 31"
     ],
-    "status": "approved",
-    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 11 min from Newell Farm, 8 min from Datapoint Dr (straight-line estimate).",
-    "updatedAt": "2026-12-07T22:47:18.055Z"
+    "status": "failed",
+    "notes": "VERDICT: no slot before you leave (spoke with Raven). Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 11 min from Newell Farm, 8 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-08T17:04:19.140Z",
+    "callLog": [
+      {
+        "at": "2026-12-08T17:04:19.140Z",
+        "summary": "Human caller via Fo: Raven — in-network Delta PPO (not just Premier), taking new patients; earliest Jan 27, Feb 3, Feb 9 at 9:30 AM."
+      }
+    ]
   },
   {
     "id": "d-pearl",
@@ -72,7 +84,7 @@
       "insurer": "Delta Dental",
       "plan": "Delta Dental PPO",
       "inNetwork": true,
-      "verified": "directory"
+      "verified": "phone"
     },
     "acceptingNew": true,
     "ratings": [
@@ -106,15 +118,28 @@
       }
     ],
     "availability": {
-      "source": "phone"
+      "source": "phone",
+      "nextOpen": "2026-12-09T14:00:00-06:00",
+      "slots": [
+        "2026-12-09T14:00:00-06:00",
+        "2026-12-11T08:00:00-06:00",
+        "2026-12-14T14:30:00-06:00"
+      ]
     },
     "phone": "(210) 910-1111",
     "flags": [
-      "In directory; coverage and availability not yet phone-verified"
+      "Result via Wajo human caller (no transcript): dentist name and new-patient visit type being re-confirmed",
+      "No cost estimate until they verify plan; bring ID + insurance card"
     ],
     "status": "approved",
-    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 14 min from Newell Farm, 4 min from Datapoint Dr (straight-line estimate).",
-    "updatedAt": "2026-12-07T22:47:18.121Z"
+    "notes": "VERDICT: best dental option, openings Dec 9/11/14 (spoke with Lily). Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 14 min from Newell Farm, 4 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-08T17:04:19.140Z",
+    "callLog": [
+      {
+        "at": "2026-12-08T17:04:19.140Z",
+        "summary": "Human caller via Fo: Lily — in-network Delta Dental PPO, taking new patients; cleaning+exam+X-rays Dec 9 2:00 PM, Dec 11 8:00 AM, Dec 14 2:30 PM."
+      }
+    ]
   },
   {
     "id": "d-south-texas-smiles",
@@ -366,9 +391,9 @@
       "insurer": "VSP",
       "plan": "VSP Signature",
       "inNetwork": true,
-      "verified": "directory"
+      "verified": "phone"
     },
-    "acceptingNew": null,
+    "acceptingNew": true,
     "ratings": [
       {
         "source": "Google",
@@ -421,11 +446,18 @@
     "hours": "Mon–Fri 9–6 · Sat 9–4",
     "phone": "(210) 690-2002",
     "flags": [
-      "In directory; coverage and availability not yet phone-verified"
+      "Office said \"plenty of availability today morning and afternoon\" — exact times not collected yet (Fo closed the call early); retry 11:30 CT",
+      "Rx copy / frame allowance questions still open"
     ],
-    "status": "approved",
+    "status": "calling",
     "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 7 min from Newell Farm, 13 min from Datapoint Dr (straight-line estimate).",
-    "updatedAt": "2026-12-07T22:47:18.185Z"
+    "updatedAt": "2026-12-08T17:04:19.140Z",
+    "callLog": [
+      {
+        "at": "2026-12-08T17:04:19.140Z",
+        "summary": "Transcript: in-network VSP Signature yes, accepting new patients, plenty of availability today. Follow-up: Ellie hung up; human caller retry went to voicemail."
+      }
+    ]
   },
   {
     "id": "v-wood-vision-source",
@@ -441,7 +473,7 @@
       "insurer": "VSP",
       "plan": "VSP Signature",
       "inNetwork": true,
-      "verified": "directory"
+      "verified": "phone"
     },
     "acceptingNew": null,
     "ratings": [
@@ -491,16 +523,24 @@
       }
     ],
     "availability": {
-      "source": "phone"
+      "source": "phone",
+      "nextOpen": "2026-12-22T09:00:00-06:00"
     },
     "hours": "Mon–Thu 9–6 · Fri 9–5",
     "phone": "(210) 682-4300",
     "flags": [
-      "In directory; coverage and availability not yet phone-verified"
+      "Earliest: Dec 22 (time/doctor not collected — Fo closed the call early); redial 12:15 CT",
+      "First call left a voicemail (\"Message saved\") despite Fo reporting none"
     ],
-    "status": "approved",
+    "status": "calling",
     "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 12 min from Newell Farm, 16 min from Datapoint Dr (straight-line estimate).",
-    "updatedAt": "2026-12-07T22:47:18.248Z"
+    "updatedAt": "2026-12-08T17:04:19.140Z",
+    "callLog": [
+      {
+        "at": "2026-12-08T17:04:19.140Z",
+        "summary": "Transcript (retry): Brianna — in-network VSP Signature; soonest new-patient exam Dec 22; hours Mon–Thu 9–6, Fri 9–5."
+      }
+    ]
   },
   {
     "id": "v-in-focus",
@@ -817,7 +857,7 @@
       "insurer": "Aetna",
       "plan": "Choice POS II",
       "inNetwork": true,
-      "verified": "directory"
+      "verified": "phone"
     },
     "acceptingNew": true,
     "ratings": [
@@ -861,11 +901,18 @@
     },
     "phone": "(210) 944-8855",
     "flags": [
-      "In directory; coverage and availability not yet phone-verified"
+      "Openings in next 2–3 weeks: office said \"Yes\" then \"No\" — UNCONFIRMED",
+      "Their system was down; redial 11:00 CT"
     ],
-    "status": "approved",
+    "status": "calling",
     "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 11 min from Newell Farm, 8 min from Datapoint Dr (straight-line estimate).",
-    "updatedAt": "2026-12-07T22:47:18.313Z"
+    "updatedAt": "2026-12-08T17:04:19.140Z",
+    "callLog": [
+      {
+        "at": "2026-12-08T17:04:19.140Z",
+        "summary": "Transcript: in-network Aetna Choice POS II yes; Dr. Agha/Sidiqi accepting new Aetna patients yes; openings contradictory. Follow-up: system down."
+      }
+    ]
   },
   {
     "id": "h-health210",
@@ -882,7 +929,7 @@
       "insurer": "Aetna",
       "plan": "Choice POS II",
       "inNetwork": true,
-      "verified": "directory"
+      "verified": "phone"
     },
     "acceptingNew": true,
     "ratings": [
@@ -919,15 +966,29 @@
       }
     ],
     "availability": {
-      "source": "phone"
+      "source": "phone",
+      "nextOpen": "2026-12-31T08:30:00-06:00",
+      "slots": [
+        "2026-12-31T08:30:00-06:00",
+        "2026-12-31T08:45:00-06:00",
+        "2026-12-31T09:15:00-06:00"
+      ]
     },
     "phone": "(210) 352-5200",
     "flags": [
-      "In directory; coverage and availability not yet phone-verified"
+      "Dec 31 slots are with Dr. Wajiha Sadi Ali (not Dr. Fiazuddin) — her Aetna network status UNCONFIRMED",
+      "Labs billed by \"Previa\"; preventive billing UNCONFIRMED",
+      "No cost estimate until benefits run"
     ],
     "status": "approved",
-    "notes": "Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 17 min from Newell Farm, 7 min from Datapoint Dr (straight-line estimate).",
-    "updatedAt": "2026-12-07T22:47:18.380Z"
+    "notes": "VERDICT: only physical opening so far is Dec 31 morning. Fo availability-check call scheduled Tue Dec 8, 9:00 AM CT (no booking). Est. drive: 17 min from Newell Farm, 7 min from Datapoint Dr (straight-line estimate).",
+    "updatedAt": "2026-12-08T17:04:19.140Z",
+    "callLog": [
+      {
+        "at": "2026-12-08T17:04:19.140Z",
+        "summary": "Transcript: in-network Aetna Choice POS II; accepting new; Dec 31 8:30/8:45/9:15 AM with Dr. Wajiha Sadi Ali at Babcock Rd; more first week of Jan; pre-reg paperwork emailed; bring insurance ID."
+      }
+    ]
   },
   {
     "id": "h-shavano",
