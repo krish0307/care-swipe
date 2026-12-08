@@ -4,7 +4,6 @@ import {
   AlertTriangle,
   ArrowLeft,
   BadgeCheck,
-  Bookmark,
   CalendarClock,
   Check,
   Clock3,
@@ -14,7 +13,6 @@ import {
   LogOut,
   MapPin,
   Phone,
-  RotateCcw,
   ShieldAlert,
   ShieldCheck,
   ShieldQuestion,
@@ -25,7 +23,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Category, Provider, Status } from './types';
-import { bookedTime, categories, categoryMeta, cx, fullDateTime, headlineCost, initials, money, openingLabel, ratingSummary } from './lib';
+import { afterLeaveSlots, bookedTime, categories, categoryMeta, cleanCallSummary, cx, fullDateTime, headlineCost, initials, money, openingLabel, ratingSummary, selectableSlots, slotDayLabel, slotLabel } from './lib';
 
 type AuthState =
   | { status: 'loading' }
@@ -33,7 +31,7 @@ type AuthState =
 
 class UnauthorizedError extends Error {}
 
-async function patchProvider(id: string, patch: { status?: Status; notes?: string }): Promise<Provider> {
+async function patchProvider(id: string, patch: { status?: Status; notes?: string; selectedSlot?: string | null }): Promise<Provider> {
   const response = await fetch(`/api/providers/${encodeURIComponent(id)}`, {
     method: 'PATCH',
     headers: { 'content-type': 'application/json' },
@@ -47,13 +45,13 @@ async function patchProvider(id: string, patch: { status?: Status; notes?: strin
 function App() {
   const [providers, setProviders] = useState<Provider[]>([]);
   const [category, setCategory] = useState<Category>('dental');
-  const [view, setView] = useState<'deck' | 'shortlist'>('deck');
+  const [view, setView] = useState<'plan' | 'discover'>('plan');
   const [detailId, setDetailId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [history, setHistory] = useState<{ id: string; status: Status }[]>([]);
   const [command, setCommand] = useState<{ id: string; status: Extract<Status, 'approved' | 'passed' | 'priority'>; nonce: number } | null>(null);
   const toastTimer = useRef<number | null>(null);
-  const autoShortlistRef = useRef(false);
+  const [confirming, setConfirming] = useState<{ provider: Provider; slot: string } | null>(null);
   const [auth, setAuth] = useState<AuthState>({ status: 'loading' });
   const canUseApi = auth.status === 'ready' && (!auth.authRequired || auth.authenticated);
 
@@ -100,10 +98,6 @@ function App() {
       if (!response.ok) throw new Error('Could not load providers');
       const data = await response.json() as Provider[];
       setProviders(data);
-      if (!autoShortlistRef.current) {
-        autoShortlistRef.current = true;
-        if (data.length > 0 && data.every((provider) => provider.status !== 'pending')) setView('shortlist');
-      }
     } catch {
       showToast('Could not load provider data');
     }
@@ -117,13 +111,8 @@ function App() {
     return () => window.removeEventListener('focus', onFocus);
   }, [canUseApi, load]);
   useEffect(() => {
-    if (!canUseApi || view !== 'shortlist') return;
-    const timer = window.setInterval(() => void load(), 5000);
-    return () => window.clearInterval(timer);
-  }, [canUseApi, view, load]);
-  useEffect(() => {
-    if (!canUseApi || view !== 'deck') return;
-    const timer = window.setInterval(() => void load(), 30000);
+    if (!canUseApi) return;
+    const timer = window.setInterval(() => void load(), view === 'plan' ? 10000 : 30000);
     return () => window.clearInterval(timer);
   }, [canUseApi, view, load]);
 
@@ -197,7 +186,6 @@ function App() {
   }, [decide]);
 
   const detailProvider = detailId ? providers.find((provider) => provider.id === detailId) ?? null : null;
-  const shortlistCount = providers.filter((provider) => provider.status === 'approved' || provider.status === 'priority').length;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -207,10 +195,11 @@ function App() {
         if (event.key === 'Escape') setDetailId(null);
         return;
       }
-      if (view !== 'deck') {
-        if (event.key === 'Escape') setView('deck');
+      if (confirming) {
+        if (event.key === 'Escape') setConfirming(null);
         return;
       }
+      if (view !== 'discover') return;
       const top = pendingInCategory[0];
       if (!top) return;
       if (event.key === 'ArrowLeft') { event.preventDefault(); requestDecision('passed'); }
@@ -221,7 +210,30 @@ function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [detailProvider, pendingInCategory, requestDecision, undo, view]);
+  }, [confirming, detailProvider, pendingInCategory, requestDecision, undo, view]);
+
+  const requestSelection = useCallback(async (provider: Provider, slot: string) => {
+    try {
+      await patchProvider(provider.id, { selectedSlot: slot });
+      setConfirming(null);
+      await load();
+      showToast(`Requested — Fo will book ${provider.name} for ${slotLabel(slot)}`);
+    } catch (error) {
+      if (handleUnauthorized(error)) return;
+      showToast('Could not request that time');
+    }
+  }, [handleUnauthorized, load, showToast]);
+
+  const cancelSelection = useCallback(async (provider: Provider) => {
+    try {
+      await patchProvider(provider.id, { selectedSlot: null });
+      await load();
+      showToast(`Cancelled the request for ${provider.name}`);
+    } catch (error) {
+      if (handleUnauthorized(error)) return;
+      showToast('Could not cancel the request');
+    }
+  }, [handleUnauthorized, load, showToast]);
 
   const signOut = async () => {
     try {
@@ -264,11 +276,6 @@ function App() {
             </div>
           </div>
           <div className="topbar-actions">
-            <button className="shortlist-button" onClick={() => setView(view === 'shortlist' ? 'deck' : 'shortlist')}>
-              <Bookmark size={16} />
-              <span>{view === 'shortlist' ? 'Deck' : 'Shortlist'}</span>
-              <b>{shortlistCount}</b>
-            </button>
             {auth.authRequired && (
               <button className="signout-button" onClick={() => void signOut()} aria-label="Sign out" title="Sign out">
                 <LogOut size={16} />
@@ -276,42 +283,57 @@ function App() {
             )}
           </div>
         </div>
-        <nav className="segmented" aria-label="Provider category">
-          {categories.map((item) => {
-            const count = providers.filter((provider) => provider.category === item && provider.status === 'pending').length;
-            const active = category === item;
-            return (
-              <button
-                key={item}
-                className={cx('segment', active && 'active')}
-                style={{ '--accent': categoryMeta[item].accent } as React.CSSProperties}
-                onClick={() => { setCategory(item); setView('deck'); }}
-              >
-                {active && <motion.span layoutId="segment-pill" className="segment-pill" transition={{ type: 'spring', stiffness: 520, damping: 38 }} />}
-                <span>{categoryMeta[item].label}</span>
-                <em>{count}</em>
-              </button>
-            );
-          })}
+        <nav className="main-nav" aria-label="Care Swipe sections">
+          {(['plan', 'discover'] as const).map((item) => (
+            <button key={item} className={cx('main-nav-tab', view === item && 'active')} onClick={() => setView(item)}>
+              {view === item && <motion.span layoutId="main-nav-pill" className="segment-pill" transition={{ type: 'spring', stiffness: 520, damping: 38 }} />}
+              <span>{item === 'plan' ? 'Plan' : 'Discover'}</span>
+            </button>
+          ))}
         </nav>
+        {view === 'discover' && (
+          <nav className="segmented" aria-label="Provider category">
+            {categories.map((item) => {
+              const count = providers.filter((provider) => provider.category === item && provider.status === 'pending').length;
+              const active = category === item;
+              return (
+                <button
+                  key={item}
+                  className={cx('segment', active && 'active')}
+                  style={{ '--accent': categoryMeta[item].accent } as React.CSSProperties}
+                  onClick={() => setCategory(item)}
+                >
+                  {active && <motion.span layoutId="segment-pill" className="segment-pill" transition={{ type: 'spring', stiffness: 520, damping: 38 }} />}
+                  <span>{categoryMeta[item].label}</span>
+                  <em>{count}</em>
+                </button>
+              );
+            })}
+          </nav>
+        )}
       </header>
 
-      <main className={cx('main-stage', view === 'shortlist' && 'wide')}>
-        {view === 'deck' ? (
+      <main className={cx('main-stage', view === 'plan' && 'wide')}>
+        {view === 'discover' ? (
           <Deck
             category={category}
             providers={pendingInCategory}
-            allProviders={providers}
             canUndo={history.length > 0}
             command={command}
             onRequestDecision={requestDecision}
             onDecisionComplete={completeDecision}
             onUndo={() => void undo()}
             onOpen={(id) => setDetailId(id)}
-            onShortlist={() => setView('shortlist')}
+            onShortlist={() => setView('plan')}
           />
         ) : (
-          <Shortlist providers={providers} onBack={() => setView('deck')} onRestore={(id) => void restoreToDeck(id)} onOpen={(id) => setDetailId(id)} />
+          <PlanScreen
+            providers={providers}
+            onOpen={(id) => setDetailId(id)}
+            onSelect={(provider, slot) => setConfirming({ provider, slot })}
+            onCancelRequest={(provider) => void cancelSelection(provider)}
+            onDiscover={(item) => { setCategory(item); setView('discover'); }}
+          />
         )}
       </main>
 
@@ -322,6 +344,19 @@ function App() {
             provider={detailProvider}
             onClose={() => setDetailId(null)}
             onSaveNotes={saveNotes}
+            onSelectSlot={(provider, slot) => setConfirming({ provider, slot })}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {confirming && (
+          <ConfirmSelectionSheet
+            key={`${confirming.provider.id}-${confirming.slot}`}
+            provider={confirming.provider}
+            slot={confirming.slot}
+            providers={providers}
+            onCancel={() => setConfirming(null)}
+            onConfirm={() => void requestSelection(confirming.provider, confirming.slot)}
           />
         )}
       </AnimatePresence>
@@ -329,6 +364,294 @@ function App() {
         {toast && <motion.div className="toast" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}>{toast}</motion.div>}
       </AnimatePresence>
     </div>
+  );
+}
+
+
+const planCategories: Category[] = ['dental', 'vision', 'health'];
+const planLabels: Record<Category, string> = { dental: 'Dental', vision: 'Eye exam', health: 'Physical' };
+
+function latestCall(provider: Provider): { at: string; text: string; source: string } | null {
+  const entry = [...(provider.callLog ?? [])].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+  if (!entry) return null;
+  return { at: entry.at, ...cleanCallSummary(entry.summary) };
+}
+
+function ratingValue(provider: Provider): number {
+  const score = Number(ratingSummary(provider).score);
+  return Number.isFinite(score) ? score : 0;
+}
+
+function earliestSelectable(provider: Provider): number {
+  const slots = selectableSlots(provider);
+  return slots.length ? Date.parse(slots[0]) : Number.MAX_SAFE_INTEGER;
+}
+
+function compareContenders(a: Provider, b: Provider): number {
+  const booked = Number(b.status === 'booked') - Number(a.status === 'booked');
+  if (booked) return booked;
+  const selected = Number(Boolean(b.selectedSlot)) - Number(Boolean(a.selectedSlot));
+  if (selected) return selected;
+  const selectable = Number(selectableSlots(b).length > 0) - Number(selectableSlots(a).length > 0);
+  if (selectable) return selectable;
+  const earliest = earliestSelectable(a) - earliestSelectable(b);
+  if (earliest) return earliest;
+  return ratingValue(b) - ratingValue(a) || a.name.localeCompare(b.name);
+}
+
+function PlanScreen({ providers, onOpen, onSelect, onCancelRequest, onDiscover }: {
+  providers: Provider[];
+  onOpen: (id: string) => void;
+  onSelect: (provider: Provider, slot: string) => void;
+  onCancelRequest: (provider: Provider) => void;
+  onDiscover: (category: Category) => void;
+}) {
+  const bookedCount = planCategories.filter((category) => providers.some((provider) => provider.category === category && provider.status === 'booked')).length;
+  return (
+    <section className="plan-view">
+      <div className="plan-hero">
+        <div>
+          <p className="eyebrow">one step at a time</p>
+          <h2>Your care plan</h2>
+          <span>{bookedCount} of 3 booked</span>
+        </div>
+        <div className="plan-progress" aria-label="Care plan progress">
+          {planCategories.map((category) => {
+            const booked = providers.find((provider) => provider.category === category && provider.status === 'booked');
+            const requested = providers.find((provider) => provider.category === category && provider.selectedSlot);
+            const state = booked ? 'booked' : requested ? 'requested' : 'choose';
+            return (
+              <button key={category} className={cx('progress-pill', state)} onClick={() => document.getElementById(`plan-${category}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+                {state === 'booked' ? <Check size={14} /> : state === 'requested' ? <i /> : <Clock3 size={14} />}
+                <span>{planLabels[category]}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {planCategories.map((category) => (
+        <PlanSection
+          key={category}
+          category={category}
+          providers={providers}
+          onOpen={onOpen}
+          onSelect={onSelect}
+          onCancelRequest={onCancelRequest}
+          onDiscover={onDiscover}
+        />
+      ))}
+    </section>
+  );
+}
+
+function PlanSection({ category, providers, onOpen, onSelect, onCancelRequest, onDiscover }: {
+  category: Category;
+  providers: Provider[];
+  onOpen: (id: string) => void;
+  onSelect: (provider: Provider, slot: string) => void;
+  onCancelRequest: (provider: Provider) => void;
+  onDiscover: (category: Category) => void;
+}) {
+  const inCategory = providers.filter((provider) => provider.category === category);
+  const booked = inCategory.find((provider) => provider.status === 'booked');
+  const requested = inCategory.find((provider) => provider.selectedSlot);
+  const contenders = inCategory
+    .filter((provider) => provider.status !== 'passed' && provider.status !== 'pending' && provider.network.verified === 'phone')
+    .sort(compareContenders);
+  const contenderIds = new Set(contenders.map((provider) => provider.id));
+  const backups = inCategory.filter((provider) => provider.status !== 'passed' && !contenderIds.has(provider.id));
+  const state = booked ? 'booked' : requested ? 'requested' : 'choose';
+
+  return (
+    <section className="plan-section" id={`plan-${category}`} style={{ '--accent': categoryMeta[category].accent } as React.CSSProperties}>
+      <div className="plan-section-head">
+        <div>
+          <p className="eyebrow">{categoryMeta[category].plural}</p>
+          <h3>{planLabels[category]}</h3>
+        </div>
+        <span className={cx('plan-state', state)}>{state === 'booked' ? 'Booked' : state === 'requested' ? 'Requested' : 'Choose a time'}</span>
+      </div>
+
+      {booked && (
+        <div className="booked-banner">
+          <Check size={19} />
+          <div><b>{booked.name}</b><span>{bookedTime(booked) ? `Booked for ${bookedTime(booked)}` : 'Appointment booked'}</span></div>
+        </div>
+      )}
+      {!booked && requested?.selectedSlot && (
+        <div className="requested-banner">
+          <div>
+            <b>Requested: {requested.name} · {slotLabel(requested.selectedSlot)}</b>
+            <p>Fo will call to book it. We'll mark it Booked here once confirmed.</p>
+          </div>
+          <div className="requested-actions">
+            <button onClick={(event) => event.currentTarget.closest('.plan-section')?.querySelector('.time-chip-list')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>Change time</button>
+            <button onClick={() => onCancelRequest(requested)}>Cancel request</button>
+          </div>
+        </div>
+      )}
+
+      {contenders.length === 0 ? (
+        <div className="plan-empty">
+          <p>No phone-verified options yet. Swipe through more choices or wait for Fo to finish verification.</p>
+          <button onClick={() => onDiscover(category)}>Swipe through more options</button>
+        </div>
+      ) : (
+        <div className="contender-list">
+          {contenders.map((provider, index) => (
+            <PlanProviderCard
+              key={provider.id}
+              provider={provider}
+              featured={index === 0}
+              onOpen={() => onOpen(provider.id)}
+              onSelect={(slot) => onSelect(provider, slot)}
+            />
+          ))}
+        </div>
+      )}
+
+      {backups.length > 0 && (
+        <details className="backup-list">
+          <summary>{backups.length} backup{backups.length === 1 ? '' : 's'} not yet called</summary>
+          {backups.map((provider) => (
+            <button key={provider.id} onClick={() => onOpen(provider.id)}>
+              <span><b>{provider.name}</b><small>★ {ratingSummary(provider).score} · {provider.driveMin ?? '—'} min</small></span>
+              <ExternalLink size={14} />
+            </button>
+          ))}
+          <button className="backup-discover" onClick={() => onDiscover(category)}>Swipe through more options</button>
+        </details>
+      )}
+      {backups.length === 0 && <button className="backup-discover standalone" onClick={() => onDiscover(category)}>Swipe through more options</button>}
+    </section>
+  );
+}
+
+function PlanProviderCard({ provider, featured, onOpen, onSelect }: {
+  provider: Provider;
+  featured: boolean;
+  onOpen: () => void;
+  onSelect: (slot: string) => void;
+}) {
+  const [expanded, setExpanded] = useState(featured);
+  const rating = ratingSummary(provider);
+  const selectable = selectableSlots(provider);
+  const afterLeave = afterLeaveSlots(provider)[0];
+  const call = latestCall(provider);
+  const reason = call?.text ?? provider.flags?.find((flag) => !flag.startsWith('In directory')) ?? provider.availability.nextOpen ?? 'Phone-verified option';
+
+  if (!expanded) {
+    return (
+      <button className="compare-card collapsed" onClick={() => setExpanded(true)}>
+        <span>
+          <b>{provider.name}</b>
+          <small>{selectable[0] ? slotLabel(selectable[0]) : afterLeave ? `${slotLabel(afterLeave)} · after you leave` : openingLabel(provider)} · {reason}</small>
+        </span>
+        <em>Compare</em>
+      </button>
+    );
+  }
+
+  return (
+    <motion.article className={cx('plan-card', featured && 'featured')} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+      {featured && <div className="best-fit"><Sparkles size={13} />Best fit</div>}
+      <div className="plan-card-title">
+        <div><h4>{provider.name}</h4><p>{provider.practice}</p></div>
+        {!featured && <button className="collapse-card" onClick={() => setExpanded(false)}>Collapse</button>}
+      </div>
+      <div className="plan-facts">
+        <span><Star size={13} fill="currentColor" />{rating.score} <small>({rating.count})</small></span>
+        <span><MapPin size={13} />{provider.driveMin ?? '—'} min</span>
+        <span><ShieldCheck size={13} />{provider.network.plan} ✓</span>
+        <span className="plan-cost"><b>{headlineCost(provider)}</b></span>
+      </div>
+      {call && (
+        <div className="office-said">
+          <div><span>{call.source}</span><time>{fullDateTime(call.at)}</time></div>
+          <p>{call.text}</p>
+        </div>
+      )}
+      <WatchOuts provider={provider} />
+      <TimeChips provider={provider} onSelect={onSelect} />
+      <button className="details-link" onClick={onOpen}>Details</button>
+    </motion.article>
+  );
+}
+
+function WatchOuts({ provider }: { provider: Provider }) {
+  const flags = (provider.flags ?? []).filter((flag) => !flag.startsWith('In directory'));
+  if (!flags.length) return null;
+  return (
+    <div className="watch-outs">
+      <b>Watch-outs</b>
+      {flags.map((flag) => <p key={flag}><AlertTriangle size={13} />{flag}</p>)}
+    </div>
+  );
+}
+
+function TimeChips({ provider, onSelect, title = 'Pick a time' }: { provider: Provider; onSelect?: (slot: string) => void; title?: string }) {
+  const slots = selectableSlots(provider);
+  const disabled = slots.length ? [] : afterLeaveSlots(provider);
+  const renderChip = (slot: string) => {
+    const selected = provider.selectedSlot === slot;
+    return (
+      <button key={slot} className={cx('time-chip', selected && 'selected')} onClick={() => onSelect?.(slot)} disabled={!onSelect}>
+        {selected && <Check size={14} />}{slotLabel(slot)}
+      </button>
+    );
+  };
+  return (
+    <div className="time-chip-list">
+      {title && <h5>{title}</h5>}
+      {slots.length > 0 && slots.length <= 4 && <div className="time-chip-row">{slots.map(renderChip)}</div>}
+      {slots.length > 4 && Object.entries(slots.reduce<Record<string, string[]>>((groups, slot) => {
+        const key = slotDayLabel(slot);
+        groups[key] = [...(groups[key] ?? []), slot];
+        return groups;
+      }, {})).map(([day, daySlots]) => (
+        <div className="time-day" key={day}><span>{day}</span><div className="time-chip-row">{daySlots.map(renderChip)}</div></div>
+      ))}
+      {slots.length === 0 && (
+        <div className="no-slots">
+          <p>No exact times yet{provider.availability.nextOpen ? ` · Earliest: ${fullDateTime(provider.availability.nextOpen)}` : ''}</p>
+          {disabled.map((slot) => <button key={slot} className="time-chip disabled" disabled>{slotLabel(slot)} <small>after you leave</small></button>)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ConfirmSelectionSheet({ provider, slot, providers, onCancel, onConfirm }: {
+  provider: Provider;
+  slot: string;
+  providers: Provider[];
+  onCancel: () => void;
+  onConfirm: () => void;
+}) {
+  const replacement = providers.find((item) => item.category === provider.category && item.id !== provider.id && item.selectedSlot);
+  const watchOut = provider.flags?.find((flag) => !flag.startsWith('In directory'));
+  return (
+    <motion.div className="sheet-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onCancel}>
+      <motion.section className="confirm-sheet" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '105%' }} transition={{ type: 'spring', stiffness: 380, damping: 38 }} onClick={(event) => event.stopPropagation()}>
+        <div className="sheet-handle" />
+        <p className="eyebrow">confirm appointment request</p>
+        <h2>Book this appointment?</h2>
+        <div className="confirm-main">
+          <b>{provider.name}</b>
+          <span>{provider.practice}</span>
+          <strong>{slotLabel(slot)} CT</strong>
+          <small><MapPin size={13} />{provider.address}</small>
+        </div>
+        <div className="confirm-cost"><span>Estimated cost</span><b>{headlineCost(provider)}</b></div>
+        {watchOut && <p className="confirm-warning"><AlertTriangle size={14} />{watchOut}</p>}
+        {replacement && <p className="replace-note">This replaces your request for {replacement.name}{replacement.selectedSlot ? ` · ${slotLabel(replacement.selectedSlot)}` : ''}.</p>}
+        <p className="confirm-note">Fo will call the office to book this time. Nothing is booked until it shows Booked here.</p>
+        <div className="confirm-actions">
+          <button className="auth-primary" onClick={onConfirm}>Request this time</button>
+          <button className="confirm-cancel" onClick={onCancel}>Cancel</button>
+        </div>
+      </motion.section>
+    </motion.div>
   );
 }
 
@@ -433,10 +756,9 @@ function AuthGate({ onAuthenticated }: { onAuthenticated: (email: string) => voi
   );
 }
 
-function Deck({ category, providers, allProviders, canUndo, command, onRequestDecision, onDecisionComplete, onUndo, onOpen, onShortlist }: {
+function Deck({ category, providers, canUndo, command, onRequestDecision, onDecisionComplete, onUndo, onOpen, onShortlist }: {
   category: Category;
   providers: Provider[];
-  allProviders: Provider[];
   canUndo: boolean;
   command: { id: string; status: Extract<Status, 'approved' | 'passed' | 'priority'>; nonce: number } | null;
   onRequestDecision: (status: Extract<Status, 'approved' | 'passed' | 'priority'>) => void;
@@ -447,7 +769,6 @@ function Deck({ category, providers, allProviders, canUndo, command, onRequestDe
 }) {
   const meta = categoryMeta[category];
   const visible = providers.slice(0, 3);
-  const approvedCount = allProviders.filter((provider) => provider.category === category && (provider.status === 'approved' || provider.status === 'priority')).length;
 
   return (
     <section className="deck-view" style={{ '--accent': meta.accent, '--accent-soft': meta.soft } as React.CSSProperties}>
@@ -456,9 +777,9 @@ function Deck({ category, providers, allProviders, canUndo, command, onRequestDe
           <motion.div className="empty-state" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }}>
             <div className="empty-orbit"><BadgeCheck size={38} /></div>
             <p className="eyebrow">{meta.label} deck</p>
-            <h2>All caught up</h2>
-            <p>{approvedCount} {approvedCount === 1 ? 'provider is' : 'providers are'} ready for booking. The remaining {meta.plural} have been reviewed.</p>
-            <button className="primary-action" onClick={onShortlist}>Review shortlist</button>
+            <h2>You've reviewed every {meta.plural.replace(/s$/, '')}</h2>
+            <p>Your picks are on the Plan.</p>
+            <button className="primary-action" onClick={onShortlist}>Go to Plan</button>
           </motion.div>
         ) : visible.map((provider, index) => (
           <SwipeCard
@@ -602,12 +923,13 @@ function SwipeCard({ provider, index, isTop, command, onDecisionComplete, onOpen
   );
 }
 
-function DetailSheet({ provider, onClose, onSaveNotes }: { provider: Provider; onClose: () => void; onSaveNotes: (id: string, notes: string) => void }) {
+function DetailSheet({ provider, onClose, onSaveNotes, onSelectSlot }: { provider: Provider; onClose: () => void; onSaveNotes: (id: string, notes: string) => void; onSelectSlot: (provider: Provider, slot: string) => void }) {
   const controls = useDragControls();
   const reduceMotion = useReducedMotion();
   const [draft, setDraft] = useState(provider.notes ?? '');
   const rating = ratingSummary(provider);
   const mapsUrl = `https://maps.apple.com/?q=${encodeURIComponent(provider.address)}`;
+  const call = latestCall(provider);
 
   useEffect(() => { setDraft(provider.notes ?? ''); }, [provider.id, provider.notes]);
   useEffect(() => {
@@ -647,16 +969,23 @@ function DetailSheet({ provider, onClose, onSaveNotes }: { provider: Provider; o
             </div>
           </div>
 
-          <div className="detail-cost-card">
-            <span>{headlineCost(provider)}</span>
-            <div>
-              <b>{provider.cost[0]?.label}</b>
-              <p>{provider.cost[0]?.note ?? 'Best available estimate before booking.'}</p>
-            </div>
-          </div>
+          <section className="detail-section openings-first">
+            <h3>Known openings</h3>
+            <TimeChips provider={provider} onSelect={(slot) => onSelectSlot(provider, slot)} title="" />
+          </section>
+
+          {call && (
+            <section className="detail-section office-said detail-office-said">
+              <h3>Office said</h3>
+              <div><span>{call.source}</span><time>{fullDateTime(call.at)}</time></div>
+              <p>{call.text}</p>
+            </section>
+          )}
+
+          <WatchOuts provider={provider} />
 
           <section className="detail-section">
-            <h3>Cost picture</h3>
+            <div className="cost-section-head"><h3>Cost picture</h3><b>{headlineCost(provider)}</b></div>
             {provider.cost.map((cost) => (
               <div className="detail-line" key={cost.label}>
                 <span>{cost.label}{cost.note && <small>{cost.note}</small>}</span>
@@ -688,13 +1017,6 @@ function DetailSheet({ provider, onClose, onSaveNotes }: { provider: Provider; o
             </div>
           </section>
 
-          {provider.flags?.length ? (
-            <section className="detail-section warning-box">
-              <h3>Verification flags</h3>
-              {provider.flags.map((flag) => <p key={flag}><AlertTriangle size={14} />{flag}</p>)}
-            </section>
-          ) : null}
-
           <section className="detail-section contact-grid">
             {provider.hours && <div className="contact-tile"><Clock3 size={17} /><span>Hours</span><b>{provider.hours}</b></div>}
             {provider.languages?.length ? <div className="contact-tile"><Languages size={17} /><span>Languages</span><b>{provider.languages.join(', ')}</b></div> : null}
@@ -703,16 +1025,9 @@ function DetailSheet({ provider, onClose, onSaveNotes }: { provider: Provider; o
             {provider.website && <a className="contact-tile" href={provider.website} target="_blank" rel="noreferrer"><Globe size={17} /><span>Website</span><b>{new URL(provider.website).hostname}</b><em>Visit site <ExternalLink size={12} /></em></a>}
           </section>
 
-          {provider.availability.slots?.length ? (
-            <section className="detail-section">
-              <h3>Known openings</h3>
-              <div className="slot-row">{provider.availability.slots.map((slot) => <span key={slot}>{fullDateTime(slot)}</span>)}</div>
-            </section>
-          ) : null}
-
           {provider.callLog?.length ? (
             <section className="detail-section">
-              <h3>Call log</h3>
+              <h3>Full call log</h3>
               {provider.callLog.map((entry) => <div className="call-entry" key={entry.at}><time>{fullDateTime(entry.at)}</time><p>{entry.summary}</p></div>)}
             </section>
           ) : null}
@@ -726,72 +1041,6 @@ function DetailSheet({ provider, onClose, onSaveNotes }: { provider: Provider; o
       </motion.section>
     </motion.div>
   );
-}
-
-function Shortlist({ providers, onBack, onRestore, onOpen }: { providers: Provider[]; onBack: () => void; onRestore: (id: string) => void; onOpen: (id: string) => void }) {
-  const statuses: Status[] = ['priority', 'approved', 'calling', 'booked', 'failed'];
-  const shortlisted = providers.filter((provider) => statuses.includes(provider.status));
-
-  return (
-    <section className="shortlist-view">
-      <div className="shortlist-head">
-        <div>
-          <p className="eyebrow">booking queue</p>
-          <h2>Shortlist</h2>
-          <span>{shortlisted.length} providers in motion · refreshes every 5 seconds</span>
-        </div>
-        <button className="back-button" onClick={onBack}><ArrowLeft size={17} />Back to deck</button>
-      </div>
-      {shortlisted.length === 0 ? (
-        <div className="empty-state shortlist-empty">
-          <div className="empty-orbit"><Bookmark size={34} /></div>
-          <h2>No providers shortlisted yet</h2>
-          <p>Swipe right to book or up for a top pick. Your best options will gather here for calling and scheduling.</p>
-        </div>
-      ) : categories.map((category) => {
-        const rows = shortlisted
-          .filter((provider) => provider.category === category)
-          .sort((a, b) => statuses.indexOf(a.status) - statuses.indexOf(b.status) || a.name.localeCompare(b.name));
-        if (!rows.length) return null;
-        return (
-          <section className="shortlist-group" key={category} style={{ '--accent': categoryMeta[category].accent } as React.CSSProperties}>
-            <h3>{categoryMeta[category].label}<span>{rows.length}</span></h3>
-            {rows.map((provider) => <ShortlistRow key={provider.id} provider={provider} onRestore={() => onRestore(provider.id)} onOpen={() => onOpen(provider.id)} />)}
-          </section>
-        );
-      })}
-    </section>
-  );
-}
-
-function ShortlistRow({ provider, onRestore, onOpen }: { provider: Provider; onRestore: () => void; onOpen: () => void }) {
-  const rating = ratingSummary(provider);
-  return (
-    <motion.article className="shortlist-row" layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} onClick={onOpen} role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onOpen(); } }}>
-      <div className="row-avatar" data-category={provider.category}>{initials(provider.name)}</div>
-      <div className="row-main">
-        <div className="row-title"><b>{provider.name}</b><span>{provider.practice}</span></div>
-        <div className="row-meta">
-          <span className="money">{headlineCost(provider)}</span>
-          <span><Star size={13} fill="currentColor" />{rating.score}</span>
-          <span><CalendarClock size={13} />{openingLabel(provider)}</span>
-        </div>
-        {provider.flags?.[0] && <div className="row-flag"><AlertTriangle size={12} /><span>{provider.flags[0]}</span></div>}
-      </div>
-      <StatusPill provider={provider} />
-      <button className="restore-button" onClick={(event) => { event.stopPropagation(); onRestore(); }} title="Move back to deck"><RotateCcw size={16} /><span>Deck</span></button>
-    </motion.article>
-  );
-}
-
-function StatusPill({ provider }: { provider: Provider }) {
-  if (provider.status === 'calling') return <div className="status-pill calling"><i />Calling</div>;
-  if (provider.status === 'booked') {
-    const time = bookedTime(provider);
-    return <div className="status-pill booked"><span className="status-main"><Check size={13} />Booked</span>{time ? <span className="booked-time">{time}</span> : null}</div>;
-  }
-  if (provider.status === 'failed') return <div className="status-pill failed"><X size={13} />Failed</div>;
-  return <div className="status-pill pending-call"><Clock3 size={13} />Pending call</div>;
 }
 
 export default App;

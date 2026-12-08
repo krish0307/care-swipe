@@ -11,5 +11,5 @@ export interface Provider {
   availability: { nextOpen?: string; source: 'online' | 'phone' | 'unknown'; slots?: string[] };
   hours?: string; phone: string; website?: string; languages?: string[];
   flags?: string[];
-  status: Status; notes?: string; callLog?: { at: string; summary: string }[]; updatedAt: string;
+  status: Status; selectedSlot?: string | null; notes?: string; callLog?: { at: string; summary: string }[]; updatedAt: string;
 }

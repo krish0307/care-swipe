@@ -35,15 +35,15 @@ export function openingLabel(provider: Provider): string {
     return provider.availability.source === 'unknown' ? 'Availability unknown' : 'Call for availability';
   }
   const date = new Date(provider.availability.nextOpen);
-  const day = new Intl.DateTimeFormat('en-US', { weekday: 'short' }).format(date);
-  const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(date)
+  const day = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/Chicago' }).format(date);
+  const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }).format(date)
     .replace(' AM', 'a').replace(' PM', 'p').replace(':00', '');
   return `${day} ${time}`;
 }
 
 export function fullDateTime(iso?: string): string {
   if (!iso) return '';
-  return new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
+  return new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }).format(new Date(iso));
 }
 
 export function initials(name: string): string {
@@ -59,8 +59,52 @@ export function bookedTime(provider: Provider): string | null {
   const iso = isoInNotes ?? provider.availability.slots?.[0] ?? provider.availability.nextOpen;
   if (!iso) return null;
   const date = new Date(iso);
-  const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(date);
-  const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(date)
+  const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Chicago' }).format(date);
+  const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }).format(date)
     .replace(' AM', 'a').replace(' PM', 'p').replace(':00', '');
   return `${day} · ${time}`;
+}
+
+export const selectionCutoff = '2027-01-01T00:00:00-06:00';
+
+export function slotLabel(iso: string): string {
+  const date = new Date(iso);
+  const day = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Chicago' }).format(date);
+  const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }).format(date);
+  return `${day} · ${time}`;
+}
+
+export function slotDayLabel(iso: string): string {
+  const formatter = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'America/Chicago' });
+  const day = formatter.format(new Date(iso));
+  const today = formatter.format(new Date());
+  const tomorrow = formatter.format(new Date(Date.now() + 86400000));
+  if (day === today) return 'Today';
+  if (day === tomorrow) return 'Tomorrow';
+  return new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Chicago' }).format(new Date(iso));
+}
+
+export function selectableSlots(provider: Provider): string[] {
+  const now = Date.now();
+  const cutoff = Date.parse(selectionCutoff);
+  return (provider.availability.slots ?? []).filter((slot) => {
+    const time = Date.parse(slot);
+    return time > now && time < cutoff;
+  }).sort((a, b) => Date.parse(a) - Date.parse(b));
+}
+
+export function afterLeaveSlots(provider: Provider): string[] {
+  const now = Date.now();
+  const cutoff = Date.parse(selectionCutoff);
+  return (provider.availability.slots ?? []).filter((slot) => {
+    const time = Date.parse(slot);
+    return time > now && time >= cutoff;
+  }).sort((a, b) => Date.parse(a) - Date.parse(b)).slice(0, 3);
+}
+
+export function cleanCallSummary(summary: string): { text: string; source: string } {
+  if (summary.startsWith('Transcript (retry): ')) return { text: summary.slice('Transcript (retry): '.length), source: 'Call transcript' };
+  if (summary.startsWith('Transcript: ')) return { text: summary.slice('Transcript: '.length), source: 'Call transcript' };
+  if (summary.startsWith('Human caller via Fo: ')) return { text: summary.slice('Human caller via Fo: '.length), source: 'Wajo caller' };
+  return { text: summary, source: 'Office update' };
 }

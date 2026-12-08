@@ -38,7 +38,7 @@ export function providerApiPlugin(): Plugin {
   let gitSyncEnabled = false;
   let lastPullAt = 0;
   let pushTimer: NodeJS.Timeout | null = null;
-  const pendingChanges = new Map<string, Status>();
+  const pendingChanges = new Map<string, string>();
   let gitQueue: Promise<void> = Promise.resolve();
 
   const runGit = (args: string[], timeout = gitTimeoutMs) => new Promise<{ stdout: string; stderr: string }>((resolve, reject) => {
@@ -93,14 +93,14 @@ export function providerApiPlugin(): Plugin {
     });
   };
 
-  const pushPendingChanges = async (changes: [string, Status][]) => {
+  const pushPendingChanges = async (changes: [string, string][]) => {
     await gitSyncDetection;
     if (!gitSyncEnabled || changes.length === 0) return;
     await enqueueGit(async () => {
       try {
         const dirty = await runGit(['status', '--porcelain', '--', providerGitPath]);
         if (!dirty.stdout.trim()) return;
-        const message = `ui: ${changes.map(([id, status]) => `${id} → ${status}`).join(', ')}`;
+        const message = `ui: ${changes.map(([, change]) => change).join(', ')}`;
         await runGit(['add', '--', providerGitPath]);
         await runGit([
           '-c', 'user.name=Care Swipe',
@@ -116,9 +116,12 @@ export function providerApiPlugin(): Plugin {
     });
   };
 
-  const schedulePush = (id: string, status: Status) => {
+  const schedulePush = (id: string, status: Status, selectedSlot?: string | null, hasSelection = false) => {
     if (!gitSyncEnabled) return;
-    pendingChanges.set(id, status);
+    const change = hasSelection
+      ? (selectedSlot ? `select ${id} ${selectedSlot}` : `clear selection ${id}`)
+      : `${id} → ${status}`;
+    pendingChanges.set(id, change);
     if (pushTimer) clearTimeout(pushTimer);
     pushTimer = setTimeout(() => {
       pushTimer = null;
@@ -170,25 +173,41 @@ export function providerApiPlugin(): Plugin {
           const match = url.pathname.match(/^\/api\/providers\/([^/]+)$/);
           if (req.method === 'PATCH' && match) {
             const id = decodeURIComponent(match[1]);
-            const patch = await readBody(req) as { status?: unknown; notes?: unknown };
+            const patch = await readBody(req) as { status?: unknown; notes?: unknown; selectedSlot?: unknown };
             if (patch.status !== undefined && (typeof patch.status !== 'string' || !statuses.includes(patch.status as Status))) {
               return send(res, 400, { error: 'invalid status' });
             }
             if (patch.notes !== undefined && typeof patch.notes !== 'string') {
               return send(res, 400, { error: 'notes must be a string' });
             }
+            if (patch.selectedSlot !== undefined && patch.selectedSlot !== null && typeof patch.selectedSlot !== 'string') {
+              return send(res, 400, { error: 'invalid selectedSlot' });
+            }
             const providers = readProviders();
             const index = providers.findIndex((provider: { id: string }) => provider.id === id);
             if (index < 0) return send(res, 404, { error: 'provider not found' });
+            if (typeof patch.selectedSlot === 'string' && !(providers[index].availability.slots ?? []).includes(patch.selectedSlot)) {
+              return send(res, 400, { error: 'invalid selectedSlot' });
+            }
+            const now = new Date().toISOString();
             const updated = {
               ...providers[index],
               ...(patch.status !== undefined ? { status: patch.status } : {}),
               ...(patch.notes !== undefined ? { notes: patch.notes } : {}),
-              updatedAt: new Date().toISOString(),
+              ...(patch.selectedSlot !== undefined ? { selectedSlot: patch.selectedSlot } : {}),
+              updatedAt: now,
             };
             providers[index] = updated;
+            if (typeof patch.selectedSlot === 'string') {
+              for (let otherIndex = 0; otherIndex < providers.length; otherIndex += 1) {
+                const other = providers[otherIndex];
+                if (other.id !== id && other.category === updated.category && other.selectedSlot) {
+                  providers[otherIndex] = { ...other, selectedSlot: null, updatedAt: now };
+                }
+              }
+            }
             writeProviders(providers);
-            schedulePush(id, updated.status);
+            schedulePush(id, updated.status, typeof patch.selectedSlot === 'string' ? patch.selectedSlot : null, patch.selectedSlot !== undefined);
             return send(res, 200, updated);
           }
           return send(res, 405, { error: 'method not allowed' });

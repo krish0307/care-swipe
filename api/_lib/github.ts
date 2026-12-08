@@ -56,19 +56,32 @@ export async function fetchProvidersFromGitHub(): Promise<{ providers: ProviderR
 
 export async function patchProviderInGitHub(
   id: string,
-  patch: { status?: string; notes?: string },
-): Promise<{ kind: 'not_found' } | { kind: 'ok'; provider: ProviderRecord }> {
+  patch: { status?: string; notes?: string; selectedSlot?: string | null },
+): Promise<{ kind: 'not_found' } | { kind: 'invalid_slot' } | { kind: 'ok'; provider: ProviderRecord }> {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const { providers, sha } = await fetchProvidersFromGitHub();
     const index = providers.findIndex((provider) => provider.id === id);
     if (index < 0) return { kind: 'not_found' };
+    if (typeof patch.selectedSlot === 'string' && !(providers[index].availability.slots ?? []).includes(patch.selectedSlot)) {
+      return { kind: 'invalid_slot' };
+    }
+    const now = new Date().toISOString();
     const updated = {
       ...providers[index],
       ...(patch.status !== undefined ? { status: patch.status as ProviderRecord['status'] } : {}),
       ...(patch.notes !== undefined ? { notes: patch.notes } : {}),
-      updatedAt: new Date().toISOString(),
+      ...(patch.selectedSlot !== undefined ? { selectedSlot: patch.selectedSlot } : {}),
+      updatedAt: now,
     };
     providers[index] = updated;
+    if (typeof patch.selectedSlot === 'string') {
+      for (let otherIndex = 0; otherIndex < providers.length; otherIndex += 1) {
+        const other = providers[otherIndex];
+        if (other.id !== id && other.category === updated.category && other.selectedSlot) {
+          providers[otherIndex] = { ...other, selectedSlot: null, updatedAt: now };
+        }
+      }
+    }
     const content = Buffer.from(`${JSON.stringify(providers, null, 2)}\n`, 'utf8').toString('base64');
     const response = await fetch(contentsUrl(), {
       method: 'PUT',
@@ -77,7 +90,9 @@ export async function patchProviderInGitHub(
         'content-type': 'application/json',
       },
       body: JSON.stringify({
-        message: `ui: ${id} → ${updated.status}`,
+        message: patch.selectedSlot !== undefined
+          ? (patch.selectedSlot ? `ui: select ${id} ${patch.selectedSlot}` : `ui: clear selection ${id}`)
+          : `ui: ${id} → ${updated.status}`,
         content,
         sha,
         branch: branch(),
