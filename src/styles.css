@@ -751,3 +751,187 @@ h1 {
     transition-duration: .001ms !important;
   }
 }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.signout-button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #aeb4c2;
+  background: rgba(255,255,255,.055);
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+.signout-button:hover {
+  color: white;
+  background: rgba(255,255,255,.1);
+  transform: translateY(-1px);
+}
+.auth-shell {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+.auth-loading-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  background: rgba(16,18,26,.72);
+  box-shadow: 0 22px 70px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.1);
+  backdrop-filter: blur(24px);
+}
+.auth-loading-card p {
+  margin: 0;
+  color: #a9afbd;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.auth-card {
+  width: min(100%, 430px);
+  padding: 28px;
+  border-radius: 32px;
+  border: 1px solid rgba(255,255,255,.15);
+  background:
+    radial-gradient(circle at 88% 0%, rgba(99,230,255,.13), transparent 15rem),
+    linear-gradient(155deg, rgba(255,255,255,.13), rgba(255,255,255,.045)),
+    rgba(15,17,25,.92);
+  box-shadow: 0 30px 90px rgba(0,0,0,.52), inset 0 1px rgba(255,255,255,.17);
+  backdrop-filter: blur(30px) saturate(1.18);
+}
+.auth-copy { margin: 28px 0 22px; }
+.auth-copy h2 {
+  margin: 0;
+  font-size: 1.85rem;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+.auth-copy p {
+  margin: 11px 0 0;
+  color: #9ca3b2;
+  line-height: 1.48;
+  font-size: .92rem;
+}
+.auth-form {
+  display: grid;
+  gap: 14px;
+}
+.auth-form label {
+  display: grid;
+  gap: 8px;
+}
+.auth-form label span {
+  color: #8e95a5;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.auth-form input {
+  width: 100%;
+  height: 54px;
+  border: 1px solid rgba(255,255,255,.13);
+  outline: none;
+  border-radius: 17px;
+  padding: 0 15px;
+  color: white;
+  background: rgba(0,0,0,.22);
+  box-shadow: inset 0 1px 8px rgba(0,0,0,.16);
+  font-size: 1rem;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.auth-form input:focus {
+  border-color: rgba(99,230,255,.48);
+  box-shadow: 0 0 0 4px rgba(99,230,255,.1), inset 0 1px 8px rgba(0,0,0,.16);
+}
+.auth-form .code-input {
+  height: 64px;
+  text-align: center;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: .35em;
+  font-variant-numeric: tabular-nums;
+}
+.auth-primary {
+  min-height: 52px;
+  border: 0;
+  border-radius: 17px;
+  color: #071018;
+  background: linear-gradient(145deg, #dff8ff, #63e6ff);
+  box-shadow: 0 16px 42px rgba(99,230,255,.2), inset 0 1px rgba(255,255,255,.6);
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+}
+.auth-primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); }
+.auth-primary:disabled { opacity: .48; cursor: default; }
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.auth-links button {
+  border: 0;
+  padding: 3px 0;
+  color: #8bdcff;
+  background: transparent;
+  font-size: .82rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.auth-links button:disabled { opacity: .45; cursor: default; }
+.auth-notice, .auth-error {
+  margin: 15px 0 0;
+  padding: 11px 12px;
+  border-radius: 13px;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+.auth-notice {
+  color: #b7e9f5;
+  border: 1px solid rgba(99,230,255,.18);
+  background: rgba(99,230,255,.065);
+}
+.auth-error {
+  color: #ffd5db;
+  border: 1px solid rgba(255,101,122,.24);
+  background: rgba(255,101,122,.075);
+}
+.shortlist-row {
+  cursor: pointer;
+}
+.shortlist-row:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent, #63e6ff) 70%, white);
+  outline-offset: 2px;
+}
+.row-flag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  margin-top: 6px;
+  color: #bda76f;
+  font-size: .7rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.row-flag svg {
+  flex: none;
+  color: var(--yellow);
+}
+
+.row-flag span {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}

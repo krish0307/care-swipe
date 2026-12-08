@@ -11,6 +11,7 @@ import {
   ExternalLink,
   Globe,
   Languages,
+  LogOut,
   MapPin,
   Phone,
   RotateCcw,
@@ -26,12 +27,19 @@ import {
 import type { Category, Provider, Status } from './types';
 import { bookedTime, categories, categoryMeta, cx, fullDateTime, headlineCost, initials, money, openingLabel, ratingSummary } from './lib';
 
+type AuthState =
+  | { status: 'loading' }
+  | { status: 'ready'; authRequired: boolean; authenticated: boolean; email?: string };
+
+class UnauthorizedError extends Error {}
+
 async function patchProvider(id: string, patch: { status?: Status; notes?: string }): Promise<Provider> {
   const response = await fetch(`/api/providers/${encodeURIComponent(id)}`, {
     method: 'PATCH',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(patch),
   });
+  if (response.status === 401) throw new UnauthorizedError('Unauthorized');
   if (!response.ok) throw new Error(`Save failed (${response.status})`);
   return response.json();
 }
@@ -45,6 +53,9 @@ function App() {
   const [history, setHistory] = useState<{ id: string; status: Status }[]>([]);
   const [command, setCommand] = useState<{ id: string; status: Extract<Status, 'approved' | 'passed' | 'priority'>; nonce: number } | null>(null);
   const toastTimer = useRef<number | null>(null);
+  const autoShortlistRef = useRef(false);
+  const [auth, setAuth] = useState<AuthState>({ status: 'loading' });
+  const canUseApi = auth.status === 'ready' && (!auth.authRequired || auth.authenticated);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -52,32 +63,69 @@ function App() {
     toastTimer.current = window.setTimeout(() => setToast(null), 3200);
   }, []);
 
+  const markUnauthenticated = useCallback(() => {
+    setAuth({ status: 'ready', authRequired: true, authenticated: false });
+  }, []);
+
+  const checkAuth = useCallback(async () => {
+    try {
+      const response = await fetch('/api/auth/me', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Auth check failed');
+      const data = await response.json() as { authenticated?: boolean; authRequired?: boolean; email?: string };
+      setAuth({
+        status: 'ready',
+        authRequired: Boolean(data.authRequired),
+        authenticated: Boolean(data.authenticated),
+        ...(data.email ? { email: data.email } : {}),
+      });
+    } catch {
+      setAuth({ status: 'ready', authRequired: true, authenticated: false });
+    }
+  }, []);
+
+  const handleUnauthorized = useCallback((error: unknown) => {
+    if (!(error instanceof UnauthorizedError)) return false;
+    markUnauthenticated();
+    return true;
+  }, [markUnauthenticated]);
+
   const load = useCallback(async () => {
+    if (!canUseApi) return;
     try {
       const response = await fetch('/api/providers', { cache: 'no-store' });
+      if (response.status === 401) {
+        markUnauthenticated();
+        return;
+      }
       if (!response.ok) throw new Error('Could not load providers');
-      setProviders(await response.json());
+      const data = await response.json() as Provider[];
+      setProviders(data);
+      if (!autoShortlistRef.current) {
+        autoShortlistRef.current = true;
+        if (data.length > 0 && data.every((provider) => provider.status !== 'pending')) setView('shortlist');
+      }
     } catch {
       showToast('Could not load provider data');
     }
-  }, [showToast]);
+  }, [canUseApi, markUnauthenticated, showToast]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void checkAuth(); }, [checkAuth]);
+  useEffect(() => { if (canUseApi) void load(); }, [canUseApi, load]);
   useEffect(() => {
-    const onFocus = () => void load();
+    const onFocus = () => { if (canUseApi) void load(); };
     window.addEventListener('focus', onFocus);
     return () => window.removeEventListener('focus', onFocus);
-  }, [load]);
+  }, [canUseApi, load]);
   useEffect(() => {
-    if (view !== 'shortlist') return;
+    if (!canUseApi || view !== 'shortlist') return;
     const timer = window.setInterval(() => void load(), 5000);
     return () => window.clearInterval(timer);
-  }, [view, load]);
+  }, [canUseApi, view, load]);
   useEffect(() => {
-    if (view !== 'deck') return;
+    if (!canUseApi || view !== 'deck') return;
     const timer = window.setInterval(() => void load(), 30000);
     return () => window.clearInterval(timer);
-  }, [view, load]);
+  }, [canUseApi, view, load]);
 
   const decide = useCallback(async (id: string, status: Extract<Status, 'approved' | 'passed' | 'priority'>) => {
     const original = providers.find((provider) => provider.id === id);
@@ -88,12 +136,13 @@ function App() {
     try {
       const updated = await patchProvider(id, { status });
       setProviders((items) => items.map((provider) => provider.id === id ? updated : provider));
-    } catch {
+    } catch (error) {
+      if (handleUnauthorized(error)) return;
       setProviders((items) => items.map((provider) => provider.id === id ? original : provider));
       setHistory((items) => items.filter((item, index) => !(item.id === id && index === items.length - 1)));
       showToast('Decision did not save — card restored');
     }
-  }, [providers, showToast]);
+  }, [handleUnauthorized, providers, showToast]);
 
   const undo = useCallback(async () => {
     const last = history[history.length - 1];
@@ -105,21 +154,23 @@ function App() {
       const updated = await patchProvider(last.id, { status: 'pending' });
       setProviders((items) => items.map((provider) => provider.id === last.id ? updated : provider));
       if ('vibrate' in navigator) navigator.vibrate(10);
-    } catch {
+    } catch (error) {
+      if (handleUnauthorized(error)) return;
       if (original) setProviders((items) => items.map((provider) => provider.id === last.id ? original : provider));
       setHistory((items) => [...items, last]);
       showToast('Undo did not save');
     }
-  }, [history, providers, showToast]);
+  }, [handleUnauthorized, history, providers, showToast]);
 
   const saveNotes = useCallback(async (id: string, notes: string) => {
     try {
       const updated = await patchProvider(id, { notes });
       setProviders((items) => items.map((provider) => provider.id === id ? updated : provider));
-    } catch {
+    } catch (error) {
+      if (handleUnauthorized(error)) return;
       showToast('Notes did not save');
     }
-  }, [showToast]);
+  }, [handleUnauthorized, showToast]);
 
   const restoreToDeck = useCallback(async (id: string) => {
     const original = providers.find((provider) => provider.id === id);
@@ -127,11 +178,12 @@ function App() {
     try {
       const updated = await patchProvider(id, { status: 'pending' });
       setProviders((items) => items.map((provider) => provider.id === id ? updated : provider));
-    } catch {
+    } catch (error) {
+      if (handleUnauthorized(error)) return;
       if (original) setProviders((items) => items.map((provider) => provider.id === id ? original : provider));
       showToast('Could not move provider back');
     }
-  }, [providers, showToast]);
+  }, [handleUnauthorized, providers, showToast]);
 
   const pendingInCategory = useMemo(() => providers.filter((provider) => provider.category === category && provider.status === 'pending'), [providers, category]);
   const requestDecision = useCallback((status: Extract<Status, 'approved' | 'passed' | 'priority'>) => {
@@ -171,6 +223,33 @@ function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [detailProvider, pendingInCategory, requestDecision, undo, view]);
 
+  const signOut = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      setProviders([]);
+      setDetailId(null);
+      setAuth({ status: 'ready', authRequired: true, authenticated: false });
+    }
+  };
+
+  if (auth.status === 'loading') {
+    return (
+      <div className="app-shell auth-shell">
+        <div className="ambient ambient-one" />
+        <div className="ambient ambient-two" />
+        <div className="auth-loading-card">
+          <div className="brand-mark"><Stethoscope size={20} strokeWidth={2.2} /></div>
+          <p>Opening Care Swipe…</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (auth.authRequired && !auth.authenticated) {
+    return <AuthGate onAuthenticated={(email) => setAuth({ status: 'ready', authRequired: true, authenticated: true, email })} />;
+  }
+
   return (
     <div className="app-shell">
       <div className="ambient ambient-one" />
@@ -184,11 +263,18 @@ function App() {
               <h1>Care Swipe</h1>
             </div>
           </div>
-          <button className="shortlist-button" onClick={() => setView(view === 'shortlist' ? 'deck' : 'shortlist')}>
-            <Bookmark size={16} />
-            <span>{view === 'shortlist' ? 'Deck' : 'Shortlist'}</span>
-            <b>{shortlistCount}</b>
-          </button>
+          <div className="topbar-actions">
+            <button className="shortlist-button" onClick={() => setView(view === 'shortlist' ? 'deck' : 'shortlist')}>
+              <Bookmark size={16} />
+              <span>{view === 'shortlist' ? 'Deck' : 'Shortlist'}</span>
+              <b>{shortlistCount}</b>
+            </button>
+            {auth.authRequired && (
+              <button className="signout-button" onClick={() => void signOut()} aria-label="Sign out" title="Sign out">
+                <LogOut size={16} />
+              </button>
+            )}
+          </div>
         </div>
         <nav className="segmented" aria-label="Provider category">
           {categories.map((item) => {
@@ -225,7 +311,7 @@ function App() {
             onShortlist={() => setView('shortlist')}
           />
         ) : (
-          <Shortlist providers={providers} onBack={() => setView('deck')} onRestore={(id) => void restoreToDeck(id)} />
+          <Shortlist providers={providers} onBack={() => setView('deck')} onRestore={(id) => void restoreToDeck(id)} onOpen={(id) => setDetailId(id)} />
         )}
       </main>
 
@@ -242,6 +328,107 @@ function App() {
       <AnimatePresence>
         {toast && <motion.div className="toast" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}>{toast}</motion.div>}
       </AnimatePresence>
+    </div>
+  );
+}
+
+
+function AuthGate({ onAuthenticated }: { onAuthenticated: (email: string) => void }) {
+  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
+  const [step, setStep] = useState<'email' | 'code'>('email');
+  const [busy, setBusy] = useState<'send' | 'verify' | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const responseError = async (response: Response, fallback: string) => {
+    try {
+      const body = await response.json() as { error?: string };
+      return body.error || fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const sendCode = async () => {
+    setBusy('send');
+    setError(null);
+    setNotice(null);
+    try {
+      const response = await fetch('/api/auth/request-code', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      if (!response.ok) throw new Error(await responseError(response, 'Could not send the sign-in code'));
+      setStep('code');
+      setNotice(`A 6-digit code was sent to ${email.trim()}. It expires in 5 minutes.`);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not send the sign-in code');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const verify = async () => {
+    setBusy('verify');
+    setError(null);
+    try {
+      const response = await fetch('/api/auth/verify-code', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ code }),
+      });
+      if (!response.ok) throw new Error(await responseError(response, 'Invalid or expired code'));
+      const body = await response.json() as { email: string };
+      onAuthenticated(body.email);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Invalid or expired code');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  return (
+    <div className="app-shell auth-shell">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <motion.section className="auth-card" initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 320, damping: 30 }}>
+        <div className="brand-lockup">
+          <div className="brand-mark"><Stethoscope size={20} strokeWidth={2.2} /></div>
+          <div>
+            <p className="eyebrow">care decisions, distilled</p>
+            <h1>Care Swipe</h1>
+          </div>
+        </div>
+        <div className="auth-copy">
+          <h2>{step === 'email' ? 'Sign in to review care options' : 'Enter your sign-in code'}</h2>
+          <p>{step === 'email' ? 'Use your approved email address and we will send you a one-time sign-in code.' : `We sent a 6-digit code to ${email}. It expires in 5 minutes.`}</p>
+        </div>
+        {step === 'email' ? (
+          <form className="auth-form" onSubmit={(event) => { event.preventDefault(); if (!busy) void sendCode(); }}>
+            <label>
+              <span>Email address</span>
+              <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" autoComplete="email" placeholder="you@example.com" required autoFocus />
+            </label>
+            <button className="auth-primary" type="submit" disabled={busy !== null}>{busy === 'send' ? 'Sending code…' : 'Send sign-in code'}</button>
+          </form>
+        ) : (
+          <form className="auth-form" onSubmit={(event) => { event.preventDefault(); if (!busy) void verify(); }}>
+            <label>
+              <span>Sign-in code</span>
+              <input className="code-input" value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000000" required autoFocus />
+            </label>
+            <button className="auth-primary" type="submit" disabled={busy !== null || code.length !== 6}>{busy === 'verify' ? 'Verifying…' : 'Verify & open'}</button>
+            <div className="auth-links">
+              <button type="button" onClick={() => void sendCode()} disabled={busy !== null}>Resend code</button>
+              <button type="button" onClick={() => { setStep('email'); setCode(''); setError(null); setNotice(null); }}>Different email</button>
+            </div>
+          </form>
+        )}
+        {notice && <p className="auth-notice">{notice}</p>}
+        {error && <p className="auth-error">{error}</p>}
+      </motion.section>
     </div>
   );
 }
@@ -541,7 +728,7 @@ function DetailSheet({ provider, onClose, onSaveNotes }: { provider: Provider; o
   );
 }
 
-function Shortlist({ providers, onBack, onRestore }: { providers: Provider[]; onBack: () => void; onRestore: (id: string) => void }) {
+function Shortlist({ providers, onBack, onRestore, onOpen }: { providers: Provider[]; onBack: () => void; onRestore: (id: string) => void; onOpen: (id: string) => void }) {
   const statuses: Status[] = ['priority', 'approved', 'calling', 'booked', 'failed'];
   const shortlisted = providers.filter((provider) => statuses.includes(provider.status));
 
@@ -569,7 +756,7 @@ function Shortlist({ providers, onBack, onRestore }: { providers: Provider[]; on
         return (
           <section className="shortlist-group" key={category} style={{ '--accent': categoryMeta[category].accent } as React.CSSProperties}>
             <h3>{categoryMeta[category].label}<span>{rows.length}</span></h3>
-            {rows.map((provider) => <ShortlistRow key={provider.id} provider={provider} onRestore={() => onRestore(provider.id)} />)}
+            {rows.map((provider) => <ShortlistRow key={provider.id} provider={provider} onRestore={() => onRestore(provider.id)} onOpen={() => onOpen(provider.id)} />)}
           </section>
         );
       })}
@@ -577,10 +764,10 @@ function Shortlist({ providers, onBack, onRestore }: { providers: Provider[]; on
   );
 }
 
-function ShortlistRow({ provider, onRestore }: { provider: Provider; onRestore: () => void }) {
+function ShortlistRow({ provider, onRestore, onOpen }: { provider: Provider; onRestore: () => void; onOpen: () => void }) {
   const rating = ratingSummary(provider);
   return (
-    <motion.article className="shortlist-row" layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+    <motion.article className="shortlist-row" layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} onClick={onOpen} role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onOpen(); } }}>
       <div className="row-avatar" data-category={provider.category}>{initials(provider.name)}</div>
       <div className="row-main">
         <div className="row-title"><b>{provider.name}</b><span>{provider.practice}</span></div>
@@ -589,9 +776,10 @@ function ShortlistRow({ provider, onRestore }: { provider: Provider; onRestore: 
           <span><Star size={13} fill="currentColor" />{rating.score}</span>
           <span><CalendarClock size={13} />{openingLabel(provider)}</span>
         </div>
+        {provider.flags?.[0] && <div className="row-flag"><AlertTriangle size={12} /><span>{provider.flags[0]}</span></div>}
       </div>
       <StatusPill provider={provider} />
-      <button className="restore-button" onClick={onRestore} title="Move back to deck"><RotateCcw size={16} /><span>Deck</span></button>
+      <button className="restore-button" onClick={(event) => { event.stopPropagation(); onRestore(); }} title="Move back to deck"><RotateCcw size={16} /><span>Deck</span></button>
     </motion.article>
   );
 }

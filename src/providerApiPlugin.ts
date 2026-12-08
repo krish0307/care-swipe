@@ -158,8 +158,11 @@ export function providerApiPlugin(): Plugin {
       ensureFile();
       server.middlewares.use(async (req, res, next) => {
         const url = new URL(req.url ?? '/', 'http://localhost');
-        if (url.pathname !== '/api/providers' && !url.pathname.startsWith('/api/providers/')) return next();
+        if (url.pathname !== '/api/auth/me' && url.pathname !== '/api/providers' && !url.pathname.startsWith('/api/providers/')) return next();
         try {
+          if (req.method === 'GET' && url.pathname === '/api/auth/me') {
+            return send(res, 200, { authenticated: true, authRequired: false, email: 'local' });
+          }
           if (req.method === 'GET' && url.pathname === '/api/providers') {
             await pullBeforeRead();
             return send(res, 200, readProviders());

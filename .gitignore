@@ -5,3 +5,5 @@ data/*.local.*
 *.log
 *.tmp
 .env*
+.vercel
+scripts/__pycache__/
