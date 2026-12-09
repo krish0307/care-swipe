@@ -133,7 +133,7 @@
     ],
     "status": "approved",
     "notes": "VERDICT: best dental option — Wed Dec 9 2:00 PM, Fri Dec 11 8:00 AM, Mon Dec 14 2:30 PM with Dr. Frederiko Gonzales (full new-patient cleaning + exam + X-rays; spoke with Lily). Est. drive: 14 min from Newell Farm, 4 min from Datapoint Dr.",
-    "updatedAt": "2026-12-08T17:28:02.692Z",
+    "updatedAt": "2026-12-09T00:59:23.965Z",
     "callLog": [
       {
         "at": "2026-12-08T17:04:19.140Z",
@@ -143,7 +143,8 @@
         "at": "2026-12-08T17:28:02.692Z",
         "summary": "Human caller via Fo: Lily confirmed all 3 slots are full new-patient cleaning + exam + X-rays with Dr. Frederiko Gonzales; Delta Dental PPO (Delta Dental of California, not just Premier) confirmed."
       }
-    ]
+    ],
+    "selectedSlot": "2026-12-11T08:00:00-06:00"
   },
   {
     "id": "d-south-texas-smiles",
